@@ -1,0 +1,4 @@
+#!/bin/sh
+# Pemeriksaan sebelum kode digabung/di-push. Pasang sekali: git config core.hooksPath .githooks
+echo "Menjalankan seluruh uji sebelum push..."
+python scripts/run-all-tests.py || python3 scripts/run-all-tests.py || { echo "Uji gagal. Push dibatalkan."; exit 1; }

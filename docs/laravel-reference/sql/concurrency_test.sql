@@ -1,0 +1,17 @@
+-- LATIHAN DUA SESI: gunakan database uji dan satu produk dengan stok 1.
+-- Sesi A:
+-- START TRANSACTION;
+-- SELECT id,stok FROM produk WHERE id=<ID_PRODUK> FOR UPDATE;
+-- UPDATE produk SET stok=stok-1 WHERE id=<ID_PRODUK> AND stok>=1;
+-- (Tahan transaksi; jangan COMMIT dulu.)
+-- Sesi B pada saat A masih mengunci:
+-- START TRANSACTION;
+-- SELECT id,stok FROM produk WHERE id=<ID_PRODUK> FOR UPDATE;
+-- Setelah A COMMIT, pastikan stok menjadi 0 dan UPDATE bersyarat sesi B tidak mengurangi stok lagi.
+-- ROLLBACK sesi B.
+-- Untuk alur pesanan nyata, buat dua pesanan menunggu_konfirmasi yang berisi produk terakhir,
+-- lalu panggil sp_konfirmasi_pembayaran untuk keduanya dari dua sesi. Satu sukses, satu SIGNAL stok.
+
+-- Uji otomatis paralel di Windows: scripts/test-concurrency.ps1.
+-- Skrip membutuhkan dua pesanan berbeda (masing-masing satu unit produk yang sama),
+-- stok awal produk tepat 1, dan database bernama toko_test.

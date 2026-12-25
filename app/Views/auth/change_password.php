@@ -1,0 +1,3 @@
+<?= $this->extend('layouts/main') ?><?= $this->section('content') ?>
+<section class="panel"><h1>Ganti Kata Sandi</h1><p class="hint"><?= esc(\App\Libraries\AuthSecurity::policyText()) ?></p><form method="post" action="<?= site_url('akun/ganti-sandi') ?>"><?= csrf_field() ?><label>Kata sandi lama <input type="password" name="password_lama" required autocomplete="current-password"></label><label>Kata sandi baru <input type="password" name="password" required minlength="10" autocomplete="new-password"></label><button>Simpan kata sandi</button></form><p>Minimal 10 karakter dengan huruf besar, huruf kecil, angka, dan simbol.</p></section>
+<?= $this->endSection() ?>

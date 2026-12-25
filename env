@@ -1,0 +1,63 @@
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
+app.indexPage = ''
+app.forceGlobalSecureRequests = false
+
+database.default.charset = utf8mb4
+database.default.DBCollat = utf8mb4_unicode_ci
+security.csrfProtection = session
+session.driver = 'CodeIgniter\\Session\\Handlers\\FileHandler'
+session.savePath = writable/session
+# Generate a unique random value with: php -r "echo bin2hex(random_bytes(32));"
+encryption.key = ''
+# SMTP for password reset emails
+email.fromEmail = ''
+email.SMTPHost = ''
+email.SMTPUser = ''
+email.SMTPPass = ''
+email.SMTPPort = 587
+email.SMTPCrypto = 'tls'
+# Google OAuth 2.0 (optional; configure in Google Cloud Console)
+google.clientId = ''
+google.clientSecret = ''
+google.redirectUri = 'http://localhost:8080/oauth/google/callback'
+# Database groups. Jalankan migration dengan akun root/admin, lalu gunakan akun aplikasi.
+database.default.hostname = 'localhost'
+database.default.username = 'root'
+database.default.password = ''
+database.default.database = 'toko_ci4'
+database.default.port = 3306
+database.reporting.hostname = 'localhost'
+database.reporting.username = 'toko_report'
+database.reporting.password = ''
+database.reporting.database = 'toko_ci4'
+database.reporting.port = 3306
+# Encryption key for sensitive profile data; use 32 random bytes encoded as 64 hex chars only if you adapt the cipher key parser.
+TOKO_DATA_ENCRYPTION_KEY = ''
+# Optional trusted HTTPS feed for scheduled external product imports.
+TOKO_PRODUCT_FEED_URL = ''
+# Webhook delivery secrets are configured as TOKO_WEBHOOK_SECRET_<webhook_id> in server environment.
+
+# Simulasi pembayaran hanya aktif bila bernilai true DAN CI_ENVIRONMENT=development. Jangan aktifkan di server nyata.
+toko.allowPaymentSimulation = false
+
+# Tulis surel ke writable/mail (tanpa SMTP). Hanya untuk pengembangan/uji; produksi harus false.
+toko.mailFileTransport = false
+
+# Rute uji galat (/__uji/galat). Hanya untuk pengujian; produksi harus false.
+toko.errorProbe = false
+
+# Batas permintaan API per kunci per menit (bawaan 60).
+#toko.apiRateLimit = 
+
+# Mengizinkan webhook ke alamat lokal/HTTP. Hanya untuk uji; produksi harus false.
+toko.webhookAllowInsecure = false
+
+# Mengizinkan layanan publik lewat HTTP. Hanya untuk uji; produksi harus false.
+toko.publicServiceAllowHttp = false
+
+# Kuota penyimpanan berkas per pengguna (byte, bawaan 10 MB).
+#toko.fileQuotaBytes = 
+
+# Simulasi kegagalan pengiriman surel (hanya uji).
+toko.mailForceFail = false

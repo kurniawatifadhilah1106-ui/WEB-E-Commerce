@@ -1,0 +1,548 @@
+{
+ "name": "Toko Online API",
+ "keys": {
+  "read": [
+   "products.read",
+   "orders.read"
+  ],
+  "write": [
+   "products.read",
+   "orders.read",
+   "orders.create"
+  ],
+  "none": []
+ },
+ "rate_limit": "60 permintaan per menit per kunci (env toko.apiRateLimit); melebihi batas: HTTP 429 dengan header Retry-After.",
+ "versions": {
+  "v1": "Bentuk asli: {\"data\",\"meta\"}, nama kolom Indonesia, nilai angka dari basis data dapat berupa string.",
+  "v2": "Bentuk baru: {\"api_version\",\"items\"/\"item\"/\"order\",\"pagination\"}, nama kolom Inggris, angka bertipe integer. v1 tetap berfungsi tanpa perubahan."
+ },
+ "endpoints": [
+  {
+   "id": "v1.produk.list",
+   "method": "GET",
+   "path": "/api/v1/produk?limit=2",
+   "key": "read",
+   "description": "Daftar produk aktif (limit 1-50, page).",
+   "expect": {
+    "status": 200,
+    "json": {
+     "data": {
+      "$array": {
+       "id": "int|string",
+       "nama": "string",
+       "slug": "string",
+       "deskripsi": "string|null",
+       "harga": "int|string",
+       "harga_diskon": "int|string|null",
+       "stok": "int|string"
+      }
+     },
+     "meta": {
+      "page": "int",
+      "limit": "int",
+      "total": "int",
+      "version": "string"
+     }
+    }
+   }
+  },
+  {
+   "id": "v1.produk.show",
+   "method": "GET",
+   "path": "/api/v1/produk/{{product_id}}",
+   "key": "read",
+   "description": "Satu produk.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "data": {
+      "id": "int|string",
+      "nama": "string",
+      "slug": "string",
+      "deskripsi": "string|null",
+      "harga": "int|string",
+      "harga_diskon": "int|string|null",
+      "stok": "int|string"
+     },
+     "meta": {
+      "version": "string"
+     }
+    }
+   }
+  },
+  {
+   "id": "v1.produk.notfound",
+   "method": "GET",
+   "path": "/api/v1/produk/99999999",
+   "key": "read",
+   "description": "Produk tidak ada.",
+   "expect": {
+    "status": 404,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v1.pesanan.list",
+   "method": "GET",
+   "path": "/api/v1/pesanan",
+   "key": "read",
+   "description": "Pesanan milik pemilik kunci.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "data": {
+      "$array": {
+       "id": "int|string",
+       "nomor_pesanan": "string",
+       "status": "string",
+       "total": "int|string",
+       "created_at": "string"
+      }
+     },
+     "meta": {
+      "version": "string"
+     }
+    }
+   }
+  },
+  {
+   "id": "v1.pesanan.show",
+   "method": "GET",
+   "path": "/api/v1/pesanan/{{order_number}}",
+   "key": "read",
+   "description": "Satu pesanan milik pemilik kunci.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "data": {
+      "id": "int|string",
+      "nomor_pesanan": "string",
+      "status": "string",
+      "total": "int|string",
+      "created_at": "string",
+      "rincian": {
+       "$array": {
+        "produk_id": "int|string",
+        "nama_produk": "string",
+        "harga_satuan": "int|string",
+        "jumlah": "int|string",
+        "subtotal": "int|string"
+       }
+      }
+     },
+     "meta": {
+      "version": "string"
+     }
+    }
+   }
+  },
+  {
+   "id": "v1.pesanan.notfound",
+   "method": "GET",
+   "path": "/api/v1/pesanan/ORD-TIDAK-ADA",
+   "key": "read",
+   "description": "Pesanan tidak ada atau bukan milik pemilik kunci.",
+   "expect": {
+    "status": 404,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v1.pesanan.create",
+   "method": "POST",
+   "path": "/api/v1/pesanan",
+   "key": "write",
+   "description": "Membuat pesanan (idempotensi lewat idempotency_key).",
+   "expect": {
+    "status": 201,
+    "json": {
+     "data": {
+      "id": "int",
+      "nomor": "string",
+      "status": "string",
+      "subtotal": "int",
+      "total": "int",
+      "batas_pembayaran": "string"
+     },
+     "idempotent": "bool",
+     "version": "string"
+    }
+   },
+   "body": {
+    "name": "Budi Contoh",
+    "phone": "081234567890",
+    "address": "Jl. Contoh 1",
+    "province": "Lampung",
+    "city": "Bandar Lampung",
+    "district": "Kedaton",
+    "courier": "{{courier}}",
+    "idempotency_key": "{{idem}}",
+    "items": [
+     {
+      "product_id": "{{product_id}}",
+      "quantity": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "v1.pesanan.badjson",
+   "method": "POST",
+   "path": "/api/v1/pesanan",
+   "key": "write",
+   "description": "Isi bukan JSON.",
+   "expect": {
+    "status": 400,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   },
+   "raw_body": "{bukan json"
+  },
+  {
+   "id": "v1.pesanan.invalid",
+   "method": "POST",
+   "path": "/api/v1/pesanan",
+   "key": "write",
+   "description": "Data tidak lengkap.",
+   "expect": {
+    "status": 422,
+    "json": {
+     "error": "string"
+    }
+   },
+   "body": {
+    "name": "x"
+   }
+  },
+  {
+   "id": "v1.nokey",
+   "method": "GET",
+   "path": "/api/v1/produk",
+   "key": "none",
+   "description": "Tanpa kunci API.",
+   "expect": {
+    "status": 401,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v1.forbidden",
+   "method": "POST",
+   "path": "/api/v1/pesanan",
+   "key": "read",
+   "description": "Kunci tidak punya izin orders.create.",
+   "expect": {
+    "status": 403,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   },
+   "body": {
+    "name": "Budi Contoh",
+    "phone": "081234567890",
+    "address": "Jl. Contoh 1",
+    "province": "Lampung",
+    "city": "Bandar Lampung",
+    "district": "Kedaton",
+    "courier": "{{courier}}",
+    "idempotency_key": "{{idem}}",
+    "items": [
+     {
+      "product_id": "{{product_id}}",
+      "quantity": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2.produk.list",
+   "method": "GET",
+   "path": "/api/v2/produk?limit=2",
+   "key": "read",
+   "description": "Daftar produk aktif (limit 1-50, page).",
+   "expect": {
+    "status": 200,
+    "json": {
+     "api_version": "string",
+     "items": {
+      "$array": {
+       "id": "int",
+       "name": "string",
+       "slug": "string",
+       "description": "string|null",
+       "price": "int",
+       "discount_price": "int|null",
+       "stock": "int"
+      }
+     },
+     "pagination": {
+      "page": "int",
+      "per_page": "int",
+      "total": "int"
+     }
+    }
+   }
+  },
+  {
+   "id": "v2.produk.show",
+   "method": "GET",
+   "path": "/api/v2/produk/{{product_id}}",
+   "key": "read",
+   "description": "Satu produk.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "api_version": "string",
+     "item": {
+      "id": "int",
+      "name": "string",
+      "slug": "string",
+      "description": "string|null",
+      "price": "int",
+      "discount_price": "int|null",
+      "stock": "int"
+     }
+    }
+   }
+  },
+  {
+   "id": "v2.produk.notfound",
+   "method": "GET",
+   "path": "/api/v2/produk/99999999",
+   "key": "read",
+   "description": "Produk tidak ada.",
+   "expect": {
+    "status": 404,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v2.pesanan.list",
+   "method": "GET",
+   "path": "/api/v2/pesanan",
+   "key": "read",
+   "description": "Pesanan milik pemilik kunci.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "api_version": "string",
+     "items": {
+      "$array": {
+       "id": "int",
+       "order_number": "string",
+       "status": "string",
+       "total": "int",
+       "created_at": "string"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "v2.pesanan.show",
+   "method": "GET",
+   "path": "/api/v2/pesanan/{{order_number}}",
+   "key": "read",
+   "description": "Satu pesanan milik pemilik kunci.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "api_version": "string",
+     "item": {
+      "id": "int",
+      "order_number": "string",
+      "status": "string",
+      "total": "int",
+      "created_at": "string",
+      "lines": {
+       "$array": {
+        "product_id": "int",
+        "name": "string",
+        "unit_price": "int",
+        "quantity": "int",
+        "subtotal": "int"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "v2.pesanan.notfound",
+   "method": "GET",
+   "path": "/api/v2/pesanan/ORD-TIDAK-ADA",
+   "key": "read",
+   "description": "Pesanan tidak ada atau bukan milik pemilik kunci.",
+   "expect": {
+    "status": 404,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v2.pesanan.create",
+   "method": "POST",
+   "path": "/api/v2/pesanan",
+   "key": "write",
+   "description": "Membuat pesanan (idempotensi lewat idempotency_key).",
+   "expect": {
+    "status": 201,
+    "json": {
+     "api_version": "string",
+     "order": {
+      "id": "int",
+      "nomor": "string",
+      "status": "string",
+      "subtotal": "int",
+      "total": "int",
+      "batas_pembayaran": "string"
+     },
+     "idempotent": "bool"
+    }
+   },
+   "body": {
+    "name": "Budi Contoh",
+    "phone": "081234567890",
+    "address": "Jl. Contoh 1",
+    "province": "Lampung",
+    "city": "Bandar Lampung",
+    "district": "Kedaton",
+    "courier": "{{courier}}",
+    "idempotency_key": "{{idem}}",
+    "items": [
+     {
+      "product_id": "{{product_id}}",
+      "quantity": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2.pesanan.badjson",
+   "method": "POST",
+   "path": "/api/v2/pesanan",
+   "key": "write",
+   "description": "Isi bukan JSON.",
+   "expect": {
+    "status": 400,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   },
+   "raw_body": "{bukan json"
+  },
+  {
+   "id": "v2.pesanan.invalid",
+   "method": "POST",
+   "path": "/api/v2/pesanan",
+   "key": "write",
+   "description": "Data tidak lengkap.",
+   "expect": {
+    "status": 422,
+    "json": {
+     "error": "string"
+    }
+   },
+   "body": {
+    "name": "x"
+   }
+  },
+  {
+   "id": "v2.nokey",
+   "method": "GET",
+   "path": "/api/v2/produk",
+   "key": "none",
+   "description": "Tanpa kunci API.",
+   "expect": {
+    "status": 401,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   }
+  },
+  {
+   "id": "v2.forbidden",
+   "method": "POST",
+   "path": "/api/v2/pesanan",
+   "key": "read",
+   "description": "Kunci tidak punya izin orders.create.",
+   "expect": {
+    "status": 403,
+    "json": {
+     "error": "string",
+     "message": "string"
+    }
+   },
+   "body": {
+    "name": "Budi Contoh",
+    "phone": "081234567890",
+    "address": "Jl. Contoh 1",
+    "province": "Lampung",
+    "city": "Bandar Lampung",
+    "district": "Kedaton",
+    "courier": "{{courier}}",
+    "idempotency_key": "{{idem}}",
+    "items": [
+     {
+      "product_id": "{{product_id}}",
+      "quantity": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "docs",
+   "method": "GET",
+   "path": "/api/docs",
+   "key": "none",
+   "description": "Kontrak API (dokumen ini dalam bentuk JSON).",
+   "expect": {
+    "status": 200,
+    "json": {
+     "endpoints": {
+      "$array": {
+       "id": "string",
+       "method": "string",
+       "path": "string"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "layanan.kurs",
+   "method": "GET",
+   "path": "/layanan/kurs-publik",
+   "key": "none",
+   "description": "Kurs publik dengan cache dan cadangan saat layanan mati.",
+   "expect": {
+    "status": 200,
+    "json": {
+     "data": "object|array",
+     "cached": "bool",
+     "stale": "bool"
+    }
+   }
+  }
+ ]
+}

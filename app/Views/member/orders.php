@@ -1,0 +1,3 @@
+<?= $this->extend('layouts/main') ?><?= $this->section('content') ?>
+<section class="panel"><h1>Pesanan Saya</h1><p>Data pesanan diambil melalui stored procedure yang membatasi hasil berdasarkan ID pengguna dari sesi.</p><table><thead><tr><th>Nomor</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Detail</th></tr></thead><tbody><?php foreach($orders as $order): ?><tr><td><?= esc($order['nomor']) ?></td><td>Rp<?= number_format($order['total'],0,',','.') ?></td><td><?= esc($order['status']) ?></td><td><?= esc($order['created_at']) ?></td><td><a href="<?= site_url('pesanan/'.$order['nomor']) ?>">Lihat</a></td></tr><?php endforeach ?></tbody></table></section>
+<?= $this->endSection() ?>

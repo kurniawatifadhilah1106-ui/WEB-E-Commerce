@@ -1,0 +1,9 @@
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
+<section class="page-head"><div><p class="eyebrow">AKUN MEMBER</p><h1>Notifikasi</h1><p>Informasi pesanan, promosi, dan keamanan akun.</p></div></section>
+<div class="panel"><form method="post" action="/akun/notifikasi/baca-semua"><?= csrf_field() ?><button class="btn btn-light" type="submit">Tandai semua dibaca</button></form>
+<?php if(empty($rows)): ?><p class="muted">Belum ada notifikasi.</p><?php else: ?><div class="list-stack"><?php foreach($rows as $row): ?><article class="list-item"><div><strong><?= esc($row['judul']) ?></strong><p><?= esc($row['isi'] ?? '') ?></p><small><?= esc($row['created_at'] ?? '') ?> · <?= $row['dibaca_pada'] ? 'Sudah dibaca' : 'Belum dibaca' ?></small></div><?php if(!$row['dibaca_pada']): ?><form method="post" action="/akun/notifikasi/<?= (int)$row['id'] ?>/baca"><?= csrf_field() ?><button class="btn btn-small" type="submit">Tandai dibaca</button></form><?php endif ?></article><?php endforeach ?></div><?php endif ?></div>
+<div class="panel"><h2>Preferensi notifikasi</h2><form method="post" action="/akun/notifikasi/preferensi"><?= csrf_field() ?>
+<?php foreach(['notif.pesanan'=>'Informasi pesanan','notif.promosi'=>'Promosi','notif.keamanan'=>'Keamanan akun'] as $key=>$label): $field=str_replace('.','_',$key); ?><label class="check-row"><input type="checkbox" name="<?= esc($field) ?>" value="1" <?= ($key==='notif.keamanan'||(($preferences[$key] ?? (\App\Libraries\Notifier::DEFAULTS[substr($key,6)]?'1':'0'))==='1'))?'checked':'' ?> <?= $key==='notif.keamanan'?'disabled':'' ?>> <?= esc($label) ?><?= $key==='notif.keamanan'?' (selalu aktif)':'' ?></label><?php endforeach ?>
+<button class="btn btn-primary" type="submit">Simpan preferensi</button></form></div>
+<?= $this->endSection() ?>

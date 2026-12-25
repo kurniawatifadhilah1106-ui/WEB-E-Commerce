@@ -1,0 +1,4021 @@
+{
+  "categories": [
+    {
+      "id": "login",
+      "nama": "Login dan Autentikasi",
+      "ringkas": "Membuktikan siapa pengguna dengan aman: pendaftaran, kata sandi, penguncian, sesi, dan verifikasi dua langkah.",
+      "jumlah_fitur": 20,
+      "target_90_persen": 18,
+      "fitur_minimum_85_resmi": 17
+    },
+    {
+      "id": "hak",
+      "nama": "Pengguna, Peran, dan Hak Akses",
+      "ringkas": "Mengatur siapa boleh melakukan apa, di web maupun langsung di basis data.",
+      "jumlah_fitur": 13,
+      "target_90_persen": 12,
+      "fitur_minimum_85_resmi": 12
+    },
+    {
+      "id": "master",
+      "nama": "Data Induk dan Skema",
+      "ringkas": "Fondasi data: skema, dokumentasi, aturan data, dan pengelolaan data induk yang rapi dan bisa ditelusuri.",
+      "jumlah_fitur": 15,
+      "target_90_persen": 14,
+      "fitur_minimum_85_resmi": 13
+    },
+    {
+      "id": "transaksi",
+      "nama": "Transaksi dan Proses Bisnis",
+      "ringkas": "Proses penting yang melibatkan banyak tabel, banyak peran, dan harus tetap benar walau gagal di tengah.",
+      "jumlah_fitur": 17,
+      "target_90_persen": 16,
+      "fitur_minimum_85_resmi": 15
+    },
+    {
+      "id": "laporan",
+      "nama": "Laporan dan Analitik",
+      "ringkas": "Mengubah data mentah menjadi informasi untuk pengambilan keputusan.",
+      "jumlah_fitur": 14,
+      "target_90_persen": 13,
+      "fitur_minimum_85_resmi": 12
+    },
+    {
+      "id": "audit",
+      "nama": "Audit, Log, dan Kepatuhan",
+      "ringkas": "Jejak yang tidak bisa dipalsukan: siapa melakukan apa, kapan, dan dengan hasil apa.",
+      "jumlah_fitur": 12,
+      "target_90_persen": 11,
+      "fitur_minimum_85_resmi": 11
+    },
+    {
+      "id": "logika",
+      "nama": "Logika di Dalam Basis Data",
+      "ringkas": "Aturan bisnis yang dijalankan basis data sendiri sehingga tetap berlaku apa pun aplikasinya.",
+      "jumlah_fitur": 12,
+      "target_90_persen": 11,
+      "fitur_minimum_85_resmi": 11
+    },
+    {
+      "id": "kinerja",
+      "nama": "Kinerja, Pemulihan, dan Mutu",
+      "ringkas": "Memastikan web cepat, bisa dipulihkan dari bencana, dan terbukti benar lewat pengujian.",
+      "jumlah_fitur": 14,
+      "target_90_persen": 13,
+      "fitur_minimum_85_resmi": 12
+    },
+    {
+      "id": "ai",
+      "nama": "Integrasi Kecerdasan Buatan",
+      "ringkas": "Menyambungkan kecerdasan buatan ke web dengan aman: tercatat, dibatasi hak akses, disamarkan, dan dinilai mutunya.",
+      "jumlah_fitur": 11,
+      "target_90_persen": 10,
+      "fitur_minimum_85_resmi": 10
+    },
+    {
+      "id": "api",
+      "nama": "Integrasi Layanan dan API",
+      "ringkas": "Web yang terhubung ke dunia luar: API sendiri, panggilan balik, surel, antrean pekerjaan, dan layanan publik.",
+      "jumlah_fitur": 11,
+      "target_90_persen": 10,
+      "fitur_minimum_85_resmi": 10
+    },
+    {
+      "id": "keamanan",
+      "nama": "Keamanan Aplikasi dan Data",
+      "ringkas": "Pertahanan berlapis: pemalsuan permintaan, penyisipan skrip dan perintah, enkripsi, unggah berkas, dan privasi pengguna.",
+      "jumlah_fitur": 11,
+      "target_90_persen": 10,
+      "fitur_minimum_85_resmi": 10
+    },
+    {
+      "id": "pengalaman",
+      "nama": "Pengalaman Pengguna dan Fitur Pendukung",
+      "ringkas": "Hal yang membuat web terasa matang: pemberitahuan, pencarian, berkas, dua bahasa, dan aksesibilitas.",
+      "jumlah_fitur": 10,
+      "target_90_persen": 9,
+      "fitur_minimum_85_resmi": 9
+    },
+    {
+      "id": "operasi",
+      "nama": "Operasional dan Mutu Perangkat Lunak",
+      "ringkas": "Cara tim bekerja secara profesional: pemasangan, lingkungan, uji otomatis, Git, pemantauan, dan dokumentasi.",
+      "jumlah_fitur": 10,
+      "target_90_persen": 9,
+      "fitur_minimum_85_resmi": 9
+    }
+  ],
+  "features": [
+    {
+      "id": "01",
+      "kategori": "login",
+      "nama": "Tabel pengguna dan pendaftaran akun",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Tabel pengguna dengan email unik, status akun, dan waktu dibuat, beserta formulir pendaftaran.",
+      "konsep": "tabel, UNIQUE, status akun",
+      "uji": [
+        "Email yang sama tidak bisa didaftarkan dua kali.",
+        "Data pendaftaran tersimpan lengkap beserta waktu dibuat."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "02",
+      "kategori": "login",
+      "nama": "Kata sandi disimpan dalam bentuk acak satu arah (hash berbumbu)",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Kata sandi tidak disimpan apa adanya. Ia diolah dengan rumus satu arah (hash) yang ditambah teks acak unik per pengguna (bumbu atau salt), sehingga hasilnya tidak bisa dikembalikan ke kata sandi asli, bahkan oleh pengelola basis data.",
+      "konsep": "hash, salt, penyimpanan kredensial",
+      "uji": [
+        "Kolom kata sandi tidak memuat teks asli.",
+        "Dua pengguna dengan kata sandi sama memiliki hash berbeda."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "03",
+      "kategori": "login",
+      "nama": "Masuk dengan email atau nama pengguna",
+      "poin": 1,
+      "prasyarat": [
+        "01",
+        "02"
+      ],
+      "minggu": [
+        10,
+        11,
+        11
+      ],
+      "ringkas": "Pengguna masuk memakai email atau nama pengguna dan kata sandi, dengan pesan kesalahan yang tidak membocorkan mana yang salah.",
+      "konsep": "pencocokan kredensial",
+      "uji": [
+        "Kata sandi benar berhasil dan kata sandi salah ditolak.",
+        "Pesan penolakan sama untuk email salah dan kata sandi salah."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "04",
+      "kategori": "login",
+      "nama": "Kebijakan kata sandi",
+      "poin": 2,
+      "prasyarat": [
+        "02"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Kata sandi wajib memenuhi panjang minimal, campuran huruf dan angka, dan bukan kata sandi yang terlalu umum.",
+      "konsep": "validasi, daftar larangan",
+      "uji": [
+        "Kata sandi pendek atau umum ditolak dengan alasan yang jelas.",
+        "Kebijakan tertulis dan sama pada pendaftaran serta penggantian."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "05",
+      "kategori": "login",
+      "nama": "Batas percobaan masuk gagal dan penguncian sementara",
+      "poin": 3,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        11,
+        12,
+        12
+      ],
+      "ringkas": "Setelah beberapa kali gagal masuk, akun dikunci sementara dan terbuka sendiri setelah waktu tertentu.",
+      "konsep": "penghitung, kunci waktu, ketahanan serangan tebak",
+      "uji": [
+        "Lima kali gagal berturut-turut mengunci akun selama waktu yang ditetapkan.",
+        "Akun terbuka otomatis setelah waktu habis dan penghitung kembali nol setelah berhasil masuk."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "06",
+      "kategori": "login",
+      "nama": "Riwayat masuk: waktu, alamat jaringan, perangkat, hasil",
+      "poin": 2,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Setiap percobaan masuk, berhasil atau gagal, dicatat pada tabel riwayat yang bisa dilihat pengguna dan admin.",
+      "konsep": "tabel riwayat, INSERT",
+      "uji": [
+        "Setiap percobaan masuk menambah satu baris riwayat.",
+        "Pengguna dapat melihat riwayat masuk akunnya sendiri."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "07",
+      "kategori": "login",
+      "nama": "Lupa kata sandi dengan token sekali pakai berbatas waktu",
+      "poin": 3,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Pemulihan kata sandi memakai token acak yang disimpan dalam bentuk hash, hanya berlaku sekali, dan kedaluwarsa dalam waktu singkat.",
+      "konsep": "token, kedaluwarsa, sekali pakai",
+      "uji": [
+        "Token tidak dapat dipakai dua kali dan ditolak setelah kedaluwarsa.",
+        "Token tersimpan sebagai hash, bukan teks asli."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "08",
+      "kategori": "login",
+      "nama": "Penggantian kata sandi dengan konfirmasi sandi lama",
+      "poin": 1,
+      "prasyarat": [
+        "04"
+      ],
+      "minggu": [
+        11,
+        12,
+        12
+      ],
+      "ringkas": "Pengguna mengganti kata sandi setelah membuktikan sandi lama dan mengikuti kebijakan kata sandi.",
+      "konsep": "UPDATE aman",
+      "uji": [
+        "Penggantian tanpa sandi lama yang benar ditolak.",
+        "Setelah penggantian, sandi lama tidak berlaku lagi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "09",
+      "kategori": "login",
+      "nama": "Pengelolaan sesi: tabel sesi, kedaluwarsa, keluar dari semua perangkat",
+      "poin": 3,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Sesi masuk disimpan di tabel dengan batas waktu, dan pengguna dapat mengakhiri semua sesinya sekaligus.",
+      "konsep": "tabel sesi, kedaluwarsa",
+      "uji": [
+        "Sesi yang kedaluwarsa tidak bisa dipakai lagi.",
+        "Keluar dari semua perangkat mengakhiri seluruh sesi pengguna itu."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "10",
+      "kategori": "login",
+      "nama": "Verifikasi dua langkah dengan kode sekali pakai",
+      "poin": 3,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        13,
+        14,
+        13
+      ],
+      "ringkas": "Selain kata sandi, pengguna memasukkan kode sekali pakai berbatas waktu yang dibuat dan diperiksa oleh sistem.",
+      "konsep": "kode sekali pakai, tahap masuk bertingkat",
+      "uji": [
+        "Masuk tanpa kode yang benar ditolak walaupun kata sandi benar.",
+        "Kode kedaluwarsa dan tidak dapat dipakai ulang."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "11",
+      "kategori": "login",
+      "nama": "Penonaktifan dan pengaktifan kembali akun dengan alasan tercatat",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Admin menonaktifkan atau mengaktifkan akun, dan setiap perubahan status disertai alasan serta pelakunya.",
+      "konsep": "status akun, jejak keputusan",
+      "uji": [
+        "Akun nonaktif tidak dapat masuk.",
+        "Alasan, pelaku, dan waktu perubahan status tersimpan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "12",
+      "kategori": "login",
+      "nama": "Perlindungan masuk dari penyisipan perintah SQL dengan bukti uji",
+      "poin": 2,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Seluruh proses masuk memakai query berparameter, lalu diuji dengan masukan berbahaya untuk membuktikan ketahanannya.",
+      "konsep": "prepared statement, SQL injection",
+      "uji": [
+        "Tidak ada perintah SQL pada proses masuk yang menyambung masukan pengguna.",
+        "Minimal lima masukan berbahaya diuji dan gagal menembus, dengan bukti terdokumentasi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "13",
+      "kategori": "hak",
+      "nama": "Tabel peran dan izin",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Peran (misalnya admin dan operator) dan izin (misalnya melihat, menambah, menyetujui) disimpan sebagai data, bukan ditulis tetap di kode.",
+      "konsep": "tabel peran, tabel izin, relasi banyak ke banyak",
+      "uji": [
+        "Peran dan izin dapat ditambah tanpa mengubah kode.",
+        "Setiap peran memiliki daftar izin yang jelas pada tabel."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "14",
+      "kategori": "hak",
+      "nama": "Penetapan peran pada pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "13"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Satu pengguna dapat memiliki beberapa peran, dan perubahan peran langsung berlaku pada sesi berikutnya.",
+      "konsep": "tabel penghubung",
+      "uji": [
+        "Pengguna dengan dua peran memperoleh gabungan izin kedua peran.",
+        "Mencabut peran segera mencabut izinnya."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "15",
+      "kategori": "hak",
+      "nama": "Pembatasan halaman dan tombol menurut izin",
+      "poin": 2,
+      "prasyarat": [
+        "14"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Menu, halaman, dan tombol hanya muncul bagi pengguna yang memiliki izinnya.",
+      "konsep": "otorisasi tampilan",
+      "uji": [
+        "Pengguna tanpa izin tidak melihat menu terkait.",
+        "Dua peran berbeda melihat tampilan yang berbeda."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "16",
+      "kategori": "hak",
+      "nama": "Pembatasan di sisi server untuk akses langsung ke alamat halaman",
+      "poin": 2,
+      "prasyarat": [
+        "15"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Mengetik alamat halaman terlarang secara langsung tetap ditolak karena pemeriksaan izin ada di sisi server, bukan hanya pada tampilan.",
+      "konsep": "otorisasi sisi server",
+      "uji": [
+        "Akses langsung ke halaman terlarang menghasilkan penolakan.",
+        "Pemeriksaan izin dilakukan pada setiap permintaan, bukan hanya saat masuk."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "17",
+      "kategori": "hak",
+      "nama": "Peran bertingkat dengan pewarisan hak",
+      "poin": 3,
+      "prasyarat": [
+        "13"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Peran yang lebih tinggi mewarisi izin peran di bawahnya melalui hubungan induk dan anak antarperan.",
+      "konsep": "hierarki, query rekursif",
+      "uji": [
+        "Peran induk memperoleh izin peran anak tanpa duplikasi data.",
+        "Perubahan izin pada peran anak ikut berlaku pada peran induk."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "18",
+      "kategori": "hak",
+      "nama": "Pembatasan data menurut kepemilikan atau unit kerja",
+      "poin": 3,
+      "prasyarat": [
+        "14"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pengguna hanya melihat data miliknya, sedangkan atasan melihat data timnya, dijaga oleh query dan view.",
+      "konsep": "penyaringan baris, view terbatas",
+      "uji": [
+        "Dua pengguna dengan data berbeda tidak dapat melihat data satu sama lain.",
+        "Atasan melihat data bawahannya saja."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "19",
+      "kategori": "hak",
+      "nama": "Akun basis data berlapis menurut peran (hak minimum)",
+      "poin": 3,
+      "prasyarat": [
+        "14"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Web tidak memakai satu akun basis data berkuasa penuh. Tiap peran memakai akun basis data dengan hak terbatas.",
+      "konsep": "GRANT, REVOKE, hak istimewa minimum",
+      "uji": [
+        "Ada minimal dua akun basis data dengan hak berbeda dan perintah yang melampaui hak ditolak.",
+        "Aplikasi tetap berjalan normal dengan akun berhak terbatas."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "20",
+      "kategori": "hak",
+      "nama": "Matriks hak akses terdokumentasi dan diuji positif serta negatif",
+      "poin": 2,
+      "prasyarat": [
+        "19"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Tabel yang menunjukkan peran terhadap izin, lengkap dengan pengujian yang boleh berhasil dan yang harus ditolak.",
+      "konsep": "dokumentasi keamanan, pengujian",
+      "uji": [
+        "Setiap sel matriks memiliki hasil uji yang sesuai.",
+        "Uji negatif (yang harus ditolak) memiliki bukti penolakan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "21",
+      "kategori": "hak",
+      "nama": "Pemberian hak sementara dengan tanggal berakhir",
+      "poin": 3,
+      "prasyarat": [
+        "14"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Izin atau peran dapat diberikan untuk jangka waktu tertentu dan otomatis berhenti berlaku setelahnya.",
+      "konsep": "masa berlaku, penjadwalan",
+      "uji": [
+        "Hak sementara berlaku sampai tanggal berakhir lalu otomatis tidak berlaku.",
+        "Pemberian dan pencabutan tercatat."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "22",
+      "kategori": "hak",
+      "nama": "Persetujuan perubahan hak akses dan catatannya",
+      "poin": 2,
+      "prasyarat": [
+        "14"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Perubahan hak yang sensitif memerlukan persetujuan orang kedua dan keduanya tercatat.",
+      "konsep": "pemisahan tugas",
+      "uji": [
+        "Perubahan hak sensitif tidak berlaku sebelum disetujui.",
+        "Pengaju dan penyetuju tercatat dan tidak boleh orang yang sama."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "23",
+      "kategori": "master",
+      "nama": "Rancangan skema relasional dan diagram relasi",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        10,
+        10
+      ],
+      "ringkas": "Menentukan seluruh tabel web, kolom, kunci utama, dan hubungan antartabel, lalu menggambarnya dalam diagram relasi.",
+      "konsep": "tabel, kolom, kunci utama, relasi",
+      "uji": [
+        "Setiap tabel punya kunci utama.",
+        "Diagram relasi cocok dengan basis data yang dibuat."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "24",
+      "kategori": "master",
+      "nama": "Kamus data lengkap",
+      "poin": 1,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Dokumen yang menjelaskan tiap tabel dan kolom: arti, tipe data, boleh kosong atau tidak, dan contoh isi.",
+      "konsep": "dokumentasi data",
+      "uji": [
+        "Setiap tabel dan kolom tercantum.",
+        "Setiap kolom memiliki tipe, aturan kosong, dan contoh isi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "25",
+      "kategori": "master",
+      "nama": "Skrip migrasi skema bernomor versi",
+      "poin": 2,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        12,
+        10
+      ],
+      "ringkas": "Seluruh perubahan struktur ditulis sebagai berkas SQL bernomor yang dapat dijalankan berurutan dari basis data kosong.",
+      "konsep": "pembuatan dan perubahan tabel, versi",
+      "uji": [
+        "Menjalankan semua berkas berurutan pada basis data kosong menghasilkan skema lengkap.",
+        "Setiap perubahan setelah versi 1 punya berkas versi sendiri."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "26",
+      "kategori": "master",
+      "nama": "Kunci asing dengan aturan hapus dan ubah beralasan",
+      "poin": 2,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Semua hubungan antartabel dijaga kunci asing dan aturan saat induk dihapus atau diubah dipilih dengan alasan tertulis.",
+      "konsep": "kunci asing, integritas referensial",
+      "uji": [
+        "Data anak tanpa induk ditolak oleh basis data.",
+        "Setiap kunci asing memiliki aturan hapus dan ubah beralasan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "27",
+      "kategori": "master",
+      "nama": "Aturan penjaga data (constraint) lanjutan: nilai unik, pemeriksaan nilai, nilai bawaan",
+      "poin": 2,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Aturan yang dijaga basis data sendiri, misalnya harga tidak negatif, kode unik, dan status bernilai bawaan.",
+      "konsep": "UNIQUE, CHECK, DEFAULT, NOT NULL",
+      "uji": [
+        "Minimal tiga aturan penjaga (constraint) selain kunci diuji dengan data yang ditolak dan yang diterima.",
+        "Pelanggaran ditolak langsung oleh basis data."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "28",
+      "kategori": "master",
+      "nama": "Normalisasi sampai bentuk normal ketiga dengan alasan",
+      "poin": 3,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Menyusun ulang tabel agar tidak ada data berulang dan setiap kolom bergantung penuh pada kunci, dengan alasan tiap keputusan.",
+      "konsep": "normalisasi, redundansi",
+      "uji": [
+        "Ada kondisi sebelum dan sesudah normalisasi yang terdokumentasi.",
+        "Pelanggaran bentuk normal yang disengaja memiliki alasan tertulis."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "29",
+      "kategori": "master",
+      "nama": "Tabel acuan (status, kategori, satuan) menggantikan teks bebas",
+      "poin": 1,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Nilai yang berulang disimpan di tabel acuan dan dirujuk dengan kunci asing, bukan diketik bebas.",
+      "konsep": "tabel acuan",
+      "uji": [
+        "Tidak ada kolom status atau kategori yang berisi teks bebas.",
+        "Menambah nilai baru cukup menambah satu baris acuan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "30",
+      "kategori": "master",
+      "nama": "Pengelolaan data induk lengkap: daftar, cari, tambah, ubah, hapus",
+      "poin": 2,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Halaman untuk melihat daftar, mencari, menambah, mengubah, dan menghapus data induk dengan pembagian halaman.",
+      "konsep": "perintah dasar tambah, lihat, ubah, hapus",
+      "uji": [
+        "Data dapat ditambah, diubah, dan dihapus dari web dan tersimpan di basis data.",
+        "Daftar memiliki pencarian dan pembagian halaman, dan kesalahan pengguna ditampilkan jelas."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "31",
+      "kategori": "master",
+      "nama": "Hapus lembut: data ditandai terhapus dan bisa dipulihkan",
+      "poin": 2,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Penghapusan hanya menandai data, sehingga data bisa dipulihkan dan riwayat transaksi tidak rusak.",
+      "konsep": "kolom penanda, penyaringan",
+      "uji": [
+        "Data yang dihapus tidak tampil tetapi masih ada di basis data.",
+        "Data terhapus dapat dipulihkan oleh admin."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "32",
+      "kategori": "master",
+      "nama": "Riwayat versi data induk dengan nilai sebelumnya",
+      "poin": 3,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Setiap perubahan data induk menyimpan versi lama, siapa yang mengubah, dan kapan, sehingga dapat ditelusuri dan dikembalikan.",
+      "konsep": "tabel riwayat, versi",
+      "uji": [
+        "Setelah tiga kali perubahan, ketiga versi lama dapat dilihat.",
+        "Versi lama dapat dipulihkan menjadi data aktif."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "33",
+      "kategori": "master",
+      "nama": "Impor data massal dengan validasi dan laporan kesalahan per baris",
+      "poin": 3,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Data dari berkas dimuat massal, divalidasi, dan baris yang salah dilaporkan beserta alasannya tanpa menggagalkan baris yang benar.",
+      "konsep": "pemuatan massal, validasi, penanganan kesalahan",
+      "uji": [
+        "Berkas berisi baris benar dan salah menghasilkan data masuk yang benar dan laporan kesalahan per baris.",
+        "Impor yang diulang tidak menggandakan data."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "34",
+      "kategori": "transaksi",
+      "nama": "Transaksi kepala dan rincian",
+      "poin": 3,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        11,
+        12,
+        11
+      ],
+      "ringkas": "Satu dokumen (pemesanan, peminjaman, atau pendaftaran) terdiri dari satu kepala dan banyak baris rincian yang disimpan bersama.",
+      "konsep": "relasi satu ke banyak, JOIN",
+      "uji": [
+        "Dokumen dengan beberapa rincian tersimpan lengkap dan dapat dibuka kembali.",
+        "Total dihitung dari rincian, dan dokumen tanpa rincian ditolak."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "35",
+      "kategori": "transaksi",
+      "nama": "Nomor dokumen otomatis tanpa bentrok",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Setiap dokumen mendapat nomor unik berurutan otomatis meskipun dibuat bersamaan oleh dua pengguna.",
+      "konsep": "penomoran, keunikan",
+      "uji": [
+        "Nomor dibuat sistem dan tidak bisa diubah pengguna.",
+        "Dua dokumen yang dibuat hampir bersamaan tidak pernah bernomor sama."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "36",
+      "kategori": "transaksi",
+      "nama": "Stok atau saldo dengan mutasi tercatat",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Setiap perubahan stok atau saldo disimpan sebagai baris mutasi sehingga posisi terakhir selalu bisa ditelusuri.",
+      "konsep": "mutasi, jejak perubahan",
+      "uji": [
+        "Stok atau saldo sama dengan penjumlahan seluruh mutasinya.",
+        "Setiap transaksi yang mengubah stok menambah baris mutasi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "37",
+      "kategori": "transaksi",
+      "nama": "Alur status dokumen dengan aturan perpindahan",
+      "poin": 3,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Dokumen berpindah status (draf, diajukan, disetujui, selesai, batal) menurut aturan, dan setiap perpindahan tercatat.",
+      "konsep": "status, aturan bisnis, riwayat",
+      "uji": [
+        "Perpindahan status terlarang ditolak.",
+        "Riwayat perpindahan (siapa dan kapan) tersimpan dan dokumen selesai tidak bisa diubah."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "38",
+      "kategori": "transaksi",
+      "nama": "Persetujuan bertingkat berdasarkan nilai transaksi",
+      "poin": 3,
+      "prasyarat": [
+        "37",
+        "14"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Dokumen bernilai besar memerlukan persetujuan lebih banyak atau lebih tinggi, sesuai aturan yang tersimpan sebagai data.",
+      "konsep": "aturan sebagai data, alur persetujuan",
+      "uji": [
+        "Dokumen kecil dan besar menempuh jumlah persetujuan yang berbeda.",
+        "Persetujuan tidak dapat dilakukan oleh pembuat dokumen."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "39",
+      "kategori": "transaksi",
+      "nama": "Pembatalan yang membalik stok atau saldo",
+      "poin": 3,
+      "prasyarat": [
+        "34",
+        "36"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Membatalkan dokumen mengembalikan stok atau saldo seperti semula, dan pembatalan tidak dapat dilakukan dua kali.",
+      "konsep": "pembalikan, konsistensi",
+      "uji": [
+        "Stok setelah pembatalan sama dengan sebelum dokumen dibuat.",
+        "Pembatalan kedua ditolak dan mutasi pembalik tercatat."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "40",
+      "kategori": "transaksi",
+      "nama": "Proses atomik dengan pembatalan otomatis saat gagal",
+      "poin": 3,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Proses yang menyentuh banyak tabel dibungkus transaksi basis data: bila satu langkah gagal, semuanya dibatalkan.",
+      "konsep": "START TRANSACTION, COMMIT, ROLLBACK",
+      "uji": [
+        "Kegagalan sengaja pada langkah terakhir membatalkan seluruh langkah sebelumnya.",
+        "Bukti sebelum dan sesudah kegagalan terdokumentasi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "41",
+      "kategori": "transaksi",
+      "nama": "Pencegahan pengiriman ganda dengan kunci unik per permintaan (idempotensi)",
+      "poin": 3,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Mengklik tombol dua kali atau mengulang permintaan tidak membuat dokumen ganda, karena tiap permintaan membawa kunci unik.",
+      "konsep": "keunikan permintaan, idempotensi",
+      "uji": [
+        "Dua permintaan identik menghasilkan satu dokumen.",
+        "Permintaan berbeda tetap menghasilkan dokumen berbeda."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "42",
+      "kategori": "transaksi",
+      "nama": "Lampiran dokumen pada transaksi",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Berkas pendukung dilampirkan pada dokumen dengan batas jenis dan ukuran, disimpan dengan rujukan di basis data.",
+      "konsep": "rujukan berkas, validasi",
+      "uji": [
+        "Berkas dengan jenis atau ukuran terlarang ditolak.",
+        "Lampiran terhubung ke dokumennya dan ikut terhapus atau terarsip bersamanya."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "43",
+      "kategori": "transaksi",
+      "nama": "Tenggat dan pengingat dokumen yang terlambat",
+      "poin": 2,
+      "prasyarat": [
+        "37"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Dokumen memiliki tenggat dan daftar dokumen terlambat dihitung otomatis dari data.",
+      "konsep": "perhitungan tanggal",
+      "uji": [
+        "Dokumen yang melewati tenggat muncul pada daftar terlambat.",
+        "Perhitungan keterlambatan cocok dengan hitungan manual."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "44",
+      "kategori": "transaksi",
+      "nama": "Penutupan periode: data periode terkunci tidak bisa diubah",
+      "poin": 3,
+      "prasyarat": [
+        "37"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Setelah sebuah periode ditutup, dokumen pada periode itu tidak dapat diubah atau dibatalkan oleh siapa pun kecuali lewat prosedur khusus.",
+      "konsep": "penguncian periode, kendali integritas",
+      "uji": [
+        "Perubahan pada periode tertutup ditolak walaupun dikirim langsung ke basis data.",
+        "Pembukaan kembali periode tercatat beserta alasannya."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "45",
+      "kategori": "laporan",
+      "nama": "Laporan gabungan beberapa tabel dengan penyaring tanggal",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Laporan yang menggabungkan minimal tiga tabel dan dapat disaring menurut rentang tanggal.",
+      "konsep": "JOIN, WHERE",
+      "uji": [
+        "Laporan memuat data dari minimal tiga tabel.",
+        "Mengubah rentang tanggal mengubah isi dengan benar dan cocok dengan hitungan manual."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "46",
+      "kategori": "laporan",
+      "nama": "Rekap dan peringkat dengan pengelompokan",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Total, rata-rata, dan peringkat per kelompok, misalnya penjualan per produk atau per bulan.",
+      "konsep": "GROUP BY, fungsi agregat",
+      "uji": [
+        "Rekap menampilkan total dan jumlah per kelompok.",
+        "Peringkat urut benar dan cocok dengan hitungan manual."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "47",
+      "kategori": "laporan",
+      "nama": "Dashboard ringkasan dari view",
+      "poin": 2,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Halaman ringkasan yang membaca dari view, yaitu tabel virtual hasil query yang tersimpan di basis data.",
+      "konsep": "view",
+      "uji": [
+        "Minimal dua view dipakai oleh dashboard.",
+        "Angka dashboard berubah ketika data berubah."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "48",
+      "kategori": "laporan",
+      "nama": "Laporan perbandingan antarperiode",
+      "poin": 3,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Membandingkan dua periode lengkap dengan selisih dan persentase perubahan.",
+      "konsep": "subquery, tanggal, perhitungan",
+      "uji": [
+        "Laporan memuat nilai tiap periode, selisih, dan persentase.",
+        "Periode tanpa data ditangani tanpa kesalahan atau pembagian nol."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "49",
+      "kategori": "laporan",
+      "nama": "Tabel silang per periode dan kategori",
+      "poin": 3,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Tabel dengan baris kategori dan kolom periode yang dibentuk dari data transaksi.",
+      "konsep": "agregasi bersyarat",
+      "uji": [
+        "Tabel silang cocok dengan rekap per kategori dan per periode.",
+        "Penambahan periode baru tidak memerlukan perubahan struktur tabel basis data."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "50",
+      "kategori": "laporan",
+      "nama": "Tabel ringkasan yang diperbarui terjadwal untuk laporan cepat",
+      "poin": 3,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Hasil perhitungan berat disimpan pada tabel ringkasan yang diperbarui terjadwal agar laporan terbuka cepat.",
+      "konsep": "tabel ringkasan, pembaruan terjadwal",
+      "uji": [
+        "Laporan membaca tabel ringkasan dan jauh lebih cepat dari query asli.",
+        "Pembaruan ringkasan menghasilkan angka yang sama dengan query asli."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_scheduler",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "51",
+      "kategori": "laporan",
+      "nama": "Penyaring laporan dinamis yang aman dari penyisipan perintah",
+      "poin": 2,
+      "prasyarat": [
+        "45"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Penyaring yang dipilih pengguna (tanggal, kategori, urutan) dirangkai menjadi query tanpa membuka celah penyisipan perintah.",
+      "konsep": "query dinamis aman, daftar putih",
+      "uji": [
+        "Masukan urutan atau kolom berbahaya ditolak.",
+        "Semua kombinasi penyaring yang sah menghasilkan hasil benar."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "52",
+      "kategori": "laporan",
+      "nama": "Ekspor laporan ke berkas lembar kerja dan cetak",
+      "poin": 1,
+      "prasyarat": [
+        "45"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Laporan dapat diunduh sebagai berkas lembar kerja atau dicetak rapi.",
+      "konsep": "keluaran laporan",
+      "uji": [
+        "Berkas unduhan dapat dibuka di lembar kerja dengan kolom benar.",
+        "Hasil cetak tidak memotong kolom."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "53",
+      "kategori": "laporan",
+      "nama": "Laporan menyesuaikan hak akses peran",
+      "poin": 2,
+      "prasyarat": [
+        "45",
+        "14"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Isi laporan yang sama berbeda menurut peran, misalnya admin melihat semua unit dan manajer hanya unitnya.",
+      "konsep": "penyaringan menurut peran",
+      "uji": [
+        "Dua peran melihat isi laporan berbeda sesuai hak.",
+        "Angka total sesuai dengan data yang boleh dilihat peran itu."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "54",
+      "kategori": "audit",
+      "nama": "Tabel audit perubahan dengan nilai lama dan baru",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Tabel khusus yang mencatat siapa, kapan, apa yang berubah, beserta nilai sebelum dan sesudahnya.",
+      "konsep": "tabel audit",
+      "uji": [
+        "Baris audit memuat pengguna, waktu, tindakan, nilai lama, dan nilai baru.",
+        "Baris audit tidak bisa dihapus lewat aplikasi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "55",
+      "kategori": "audit",
+      "nama": "Trigger audit otomatis pada tabel penting",
+      "poin": 3,
+      "prasyarat": [
+        "54"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Trigger menulis audit otomatis setiap kali tabel penting berubah, sehingga tidak ada perubahan yang lolos dari catatan.",
+      "konsep": "trigger, audit",
+      "uji": [
+        "Setiap tambah, ubah, dan hapus pada tabel penting menambah baris audit.",
+        "Perubahan yang dikirim langsung lewat alat basis data tetap tercatat."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "56",
+      "kategori": "audit",
+      "nama": "Log aktivitas pengguna: halaman, aksi, waktu",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Tabel log yang mencatat aktivitas penting pengguna pada web.",
+      "konsep": "log aktivitas",
+      "uji": [
+        "Aksi penting (masuk, ubah, setujui, ekspor) tercatat.",
+        "Log dapat dicari menurut pengguna dan rentang waktu."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "57",
+      "kategori": "audit",
+      "nama": "Log kesalahan aplikasi dan basis data terstruktur",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Kesalahan dicatat dengan tingkat, pesan, lokasi, dan waktu, dalam tabel yang dapat diperiksa.",
+      "konsep": "log kesalahan, tingkat keparahan",
+      "uji": [
+        "Kesalahan yang disengaja pada web tercatat dengan lokasi yang jelas.",
+        "Pengguna melihat pesan ramah, bukan rincian teknis."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "58",
+      "kategori": "audit",
+      "nama": "Log yang tidak bisa diubah: akun aplikasi hanya boleh menambah",
+      "poin": 3,
+      "prasyarat": [
+        "54",
+        "19"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Akun basis data yang dipakai web hanya memiliki hak menambah pada tabel log dan audit, sehingga log tidak bisa dipalsukan.",
+      "konsep": "hak minimum, log tak terubah",
+      "uji": [
+        "Percobaan mengubah atau menghapus log dengan akun aplikasi ditolak basis data.",
+        "Penambahan log tetap berjalan normal."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "59",
+      "kategori": "audit",
+      "nama": "Laporan audit: siapa mengubah apa pada rentang waktu",
+      "poin": 2,
+      "prasyarat": [
+        "54"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Halaman untuk menelusuri perubahan menurut pengguna, tabel, dan rentang waktu.",
+      "konsep": "penelusuran audit",
+      "uji": [
+        "Penelusuran satu data menampilkan seluruh riwayat perubahannya.",
+        "Penyaring pengguna dan tanggal bekerja benar."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "60",
+      "kategori": "audit",
+      "nama": "Deteksi aktivitas mencurigakan",
+      "poin": 3,
+      "prasyarat": [
+        "06",
+        "56"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Aturan yang menandai pola mencurigakan, misalnya banyak gagal masuk dalam waktu singkat atau penghapusan massal.",
+      "konsep": "aturan deteksi, ambang",
+      "uji": [
+        "Pola yang disimulasikan menghasilkan penanda atau peringatan.",
+        "Aktivitas normal tidak memicu penanda."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "61",
+      "kategori": "audit",
+      "nama": "Retensi dan pengarsipan log lama",
+      "poin": 2,
+      "prasyarat": [
+        "54"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Log yang melewati masa simpan dipindahkan ke arsip, bukan dibiarkan membengkak.",
+      "konsep": "pengarsipan, masa simpan",
+      "uji": [
+        "Log lama berpindah ke arsip sesuai aturan masa simpan.",
+        "Data arsip tetap dapat ditelusuri."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "62",
+      "kategori": "audit",
+      "nama": "Jejak persetujuan dan keputusan pada dokumen penting",
+      "poin": 2,
+      "prasyarat": [
+        "37",
+        "54"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Setiap persetujuan atau penolakan dokumen tercatat lengkap dengan pelaku, waktu, dan alasan.",
+      "konsep": "jejak keputusan",
+      "uji": [
+        "Setiap keputusan memiliki pelaku, waktu, dan alasan.",
+        "Keputusan tidak bisa diubah setelah dicatat."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "63",
+      "kategori": "logika",
+      "nama": "Fungsi tersimpan di basis data (stored function) untuk perhitungan aturan bisnis",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Perhitungan berulang (diskon, denda, pajak, total) ditulis sekali sebagai function di basis data.",
+      "konsep": "CREATE FUNCTION",
+      "uji": [
+        "Function memberi hasil benar untuk minimal lima nilai uji.",
+        "Function dipakai oleh minimal satu laporan atau proses."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "64",
+      "kategori": "logika",
+      "nama": "Prosedur tersimpan di basis data (stored procedure) untuk proses utama",
+      "poin": 3,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Proses utama web dijalankan satu procedure yang menerima parameter dan memeriksa aturan bisnis.",
+      "konsep": "CREATE PROCEDURE, parameter",
+      "uji": [
+        "Web memanggil procedure, bukan menyusun banyak query sendiri.",
+        "Tiga skenario uji (berhasil, gagal aturan, data tidak ada) terdokumentasi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "65",
+      "kategori": "logika",
+      "nama": "Parameter keluaran dan penanganan kesalahan terstruktur",
+      "poin": 3,
+      "prasyarat": [
+        "64"
+      ],
+      "minggu": [
+        13,
+        14,
+        13
+      ],
+      "ringkas": "Procedure mengembalikan kode hasil melalui parameter keluaran dan memunculkan kesalahan bermakna dengan SIGNAL.",
+      "konsep": "OUT, SIGNAL, handler",
+      "uji": [
+        "Setiap kegagalan menghasilkan kode dan pesan yang berbeda.",
+        "Aplikasi menampilkan pesan sesuai kode, bukan teks teknis."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "66",
+      "kategori": "logika",
+      "nama": "Trigger validasi dan penjaga stok",
+      "poin": 3,
+      "prasyarat": [
+        "36"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Trigger menolak perubahan yang melanggar aturan, misalnya stok tidak boleh negatif.",
+      "konsep": "CREATE TRIGGER",
+      "uji": [
+        "Perubahan melanggar aturan ditolak walau dikirim langsung lewat alat basis data.",
+        "Perubahan yang sah tidak terganggu."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "67",
+      "kategori": "logika",
+      "nama": "Trigger penghitung otomatis: total, saldo, dan nomor",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Nilai turunan (total dokumen, saldo berjalan) dihitung otomatis oleh basis data setiap kali rincian berubah.",
+      "konsep": "trigger, nilai turunan",
+      "uji": [
+        "Total dokumen selalu cocok dengan jumlah rincian.",
+        "Mengubah atau menghapus rincian memperbarui total."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "68",
+      "kategori": "logika",
+      "nama": "Event terjadwal untuk rekap harian",
+      "poin": 3,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Basis data menjalankan sendiri tugas terjadwal, misalnya rekap harian tengah malam.",
+      "konsep": "CREATE EVENT",
+      "uji": [
+        "Event aktif dan menghasilkan rekap pada waktu yang ditentukan (diuji dengan jadwal singkat).",
+        "Event yang berjalan dua kali tidak menggandakan rekap."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "69",
+      "kategori": "logika",
+      "nama": "Prosedur batch dengan kursor",
+      "poin": 3,
+      "prasyarat": [
+        "64",
+        "43"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Proses yang memeriksa banyak dokumen satu per satu, misalnya menghitung denda semua dokumen terlambat.",
+      "konsep": "kursor, perulangan",
+      "uji": [
+        "Prosedur memproses seluruh dokumen yang memenuhi syarat dan hasilnya cocok dengan hitungan manual.",
+        "Prosedur aman dijalankan ulang tanpa menggandakan denda."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "70",
+      "kategori": "logika",
+      "nama": "Function validasi data: nomor identitas dan format kode",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Pemeriksaan format yang berulang ditulis sebagai function yang dipakai aturan penjaga (constraint) dan prosedur.",
+      "konsep": "function, validasi",
+      "uji": [
+        "Function menolak minimal lima contoh data tidak sah dan menerima lima contoh sah.",
+        "Function dipakai oleh constraint, trigger, atau prosedur."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "71",
+      "kategori": "logika",
+      "nama": "Pustaka prosedur terdokumentasi dan diuji",
+      "poin": 2,
+      "prasyarat": [
+        "64"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Setiap function dan procedure memiliki dokumentasi (tujuan, parameter, contoh) dan skrip uji yang dapat dijalankan.",
+      "konsep": "dokumentasi, pengujian",
+      "uji": [
+        "Setiap objek tersimpan memiliki dokumentasi dan contoh pemakaian.",
+        "Skrip uji dapat dijalankan dan melaporkan lulus atau gagal."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "72",
+      "kategori": "kinerja",
+      "nama": "Pembangkit data uji puluhan ribu baris",
+      "poin": 2,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        12,
+        13,
+        12
+      ],
+      "ringkas": "Skrip yang mengisi tabel utama dengan puluhan ribu baris data uji yang masuk akal agar kinerja bisa diukur.",
+      "konsep": "data uji, skrip pengisian",
+      "uji": [
+        "Minimal satu tabel berisi 50 ribu baris atau lebih.",
+        "Data uji tidak melanggar constraint dan wajar."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "73",
+      "kategori": "kinerja",
+      "nama": "Analisis EXPLAIN dan indeks dengan bukti sebelum dan sesudah",
+      "poin": 3,
+      "prasyarat": [
+        "72"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Menemukan query lambat, membaca rencana eksekusi dengan EXPLAIN, menambah indeks, dan membuktikan perbaikannya.",
+      "konsep": "EXPLAIN, indeks",
+      "uji": [
+        "Minimal dua query lambat teridentifikasi dengan rencana eksekusi sebelum perbaikan.",
+        "Rencana dan waktu sesudah perbaikan lebih baik dan hasil query tetap sama."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "74",
+      "kategori": "kinerja",
+      "nama": "Pemantauan query lambat dan daftar tindak lanjut",
+      "poin": 2,
+      "prasyarat": [
+        "72"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Log query lambat diaktifkan, dianalisis, dan hasilnya menjadi daftar perbaikan berprioritas.",
+      "konsep": "log query lambat",
+      "uji": [
+        "Log query lambat aktif dan memuat minimal tiga query dari pengujian.",
+        "Setiap query memiliki tindak lanjut tertulis."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "75",
+      "kategori": "kinerja",
+      "nama": "Backup terjadwal dan restore yang terbukti",
+      "poin": 3,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        14,
+        16,
+        15
+      ],
+      "ringkas": "Cadangan dibuat terjadwal, dipulihkan ke basis data baru, dan dibuktikan pulih utuh.",
+      "konsep": "backup logis, pemulihan",
+      "uji": [
+        "Hasil pemulihan memiliki jumlah tabel dan baris yang sama dengan sumber.",
+        "Web berjalan normal pada basis data hasil pemulihan."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "76",
+      "kategori": "kinerja",
+      "nama": "Pemulihan ke titik waktu tertentu dengan catatan perubahan biner",
+      "poin": 3,
+      "prasyarat": [
+        "75"
+      ],
+      "minggu": [
+        15,
+        16,
+        15
+      ],
+      "ringkas": "Menggabungkan cadangan dengan catatan perubahan agar basis data dapat dikembalikan ke menit tertentu sebelum kesalahan.",
+      "konsep": "binary log, pemulihan titik waktu",
+      "uji": [
+        "Kesalahan yang disimulasikan dapat dipulihkan sampai sesaat sebelumnya.",
+        "Langkah pemulihan terdokumentasi dan dapat diulang."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "77",
+      "kategori": "kinerja",
+      "nama": "Pengujian dua sesi serentak (konkurensi)",
+      "poin": 3,
+      "prasyarat": [
+        "40"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Dua pengguna melakukan proses yang sama bersamaan, misalnya membeli stok terakhir, dan data tetap benar.",
+      "konsep": "penguncian, isolasi transaksi",
+      "uji": [
+        "Stok terakhir tidak terjual dua kali.",
+        "Skenario dua sesi terdokumentasi langkah demi langkah dengan penjelasan hasilnya."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "78",
+      "kategori": "kinerja",
+      "nama": "Pengujian beban sederhana pada halaman utama",
+      "poin": 2,
+      "prasyarat": [
+        "72"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Halaman utama diuji dengan banyak permintaan berurutan atau bersamaan dan waktunya dicatat.",
+      "konsep": "pengujian beban",
+      "uji": [
+        "Waktu respons pada beban uji tercatat dan dibandingkan sebelum dan sesudah perbaikan.",
+        "Tidak ada kesalahan basis data pada beban uji."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "79",
+      "kategori": "kinerja",
+      "nama": "Rencana pengujian dan hasil uji tiap fitur",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        14,
+        16,
+        15
+      ],
+      "ringkas": "Daftar skenario uji untuk fitur yang dipilih beserta hasil jalannya sebagai bukti kontrak terpenuhi.",
+      "konsep": "pengujian",
+      "uji": [
+        "Setiap fitur terpilih memiliki minimal satu skenario uji tertulis.",
+        "Hasil uji dan perbaikannya tercatat."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "80",
+      "kategori": "kinerja",
+      "nama": "Dokumentasi arsitektur dan panduan pemasangan",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        15,
+        16,
+        16
+      ],
+      "ringkas": "Dokumen yang menjelaskan komponen web, basis data, dan langkah memasangnya di komputer lain dari nol.",
+      "konsep": "dokumentasi",
+      "uji": [
+        "Orang lain dapat memasang aplikasi dari nol mengikuti panduan.",
+        "Arsitektur digambarkan lengkap dengan alur data."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "81",
+      "kategori": "kinerja",
+      "nama": "Rencana pemulihan bencana dan uji simulasinya",
+      "poin": 2,
+      "prasyarat": [
+        "75"
+      ],
+      "minggu": [
+        15,
+        16,
+        16
+      ],
+      "ringkas": "Rencana tertulis bila basis data rusak atau hilang: siapa melakukan apa, berapa lama, dan simulasi pemulihannya.",
+      "konsep": "pemulihan bencana",
+      "uji": [
+        "Rencana memuat langkah, penanggung jawab, dan target waktu pemulihan.",
+        "Simulasi pemulihan dijalankan dan hasilnya dicatat."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "82",
+      "kategori": "login",
+      "nama": "Tabel identitas eksternal untuk akun sosial",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Tabel yang mencatat penyedia (Google, Facebook, X), nomor pengguna di penyedia itu, dan pengguna lokal yang terkait; satu identitas hanya boleh menempel pada satu akun.",
+      "konsep": "tabel relasi banyak ke banyak, UNIQUE gabungan",
+      "uji": [
+        "Satu pengguna dapat memiliki beberapa penyedia sekaligus.",
+        "Identitas eksternal yang sama tidak bisa ditautkan ke dua akun berbeda."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "83",
+      "kategori": "login",
+      "nama": "Masuk dengan Google",
+      "poin": 3,
+      "prasyarat": [
+        "03",
+        "82"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Alur masuk lewat akun Google (OAuth sungguhan atau simulasi alur yang sama): pengguna baru dibuat otomatis, pengguna lama dikenali dari identitas eksternal.",
+      "konsep": "OAuth, token, pencocokan identitas",
+      "uji": [
+        "Masuk pertama membuat akun lokal dan identitas eksternal; masuk kedua memakai akun yang sama.",
+        "Pembatalan atau kegagalan di sisi penyedia ditangani dengan pesan jelas dan tidak membuat akun setengah jadi."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_oauth_email_cookie",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "84",
+      "kategori": "login",
+      "nama": "Masuk dengan Facebook dan X",
+      "poin": 2,
+      "prasyarat": [
+        "83"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Dua penyedia tambahan memakai pola yang sama dengan Google sehingga kode penyedia tidak ditulis berulang.",
+      "konsep": "abstraksi penyedia, konfigurasi per penyedia",
+      "uji": [
+        "Menambah penyedia baru hanya mengubah konfigurasi dan satu fungsi pemetaan data.",
+        "Ketiga penyedia berhasil dicoba dan hasilnya terdokumentasi."
+      ],
+      "status_ci4": "belum_diimplementasikan",
+      "status_test": "belum_diuji",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "85",
+      "kategori": "login",
+      "nama": "Penautan dan pelepasan akun sosial di profil",
+      "poin": 2,
+      "prasyarat": [
+        "82"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pengguna menautkan atau melepas akun sosial dari halaman profil; akun tidak boleh dilepas bila itu satu-satunya cara masuk.",
+      "konsep": "aturan bisnis, integritas akun",
+      "uji": [
+        "Pelepasan akun sosial terakhir tanpa kata sandi ditolak dengan penjelasan.",
+        "Penautan dan pelepasan tercatat pada riwayat."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "86",
+      "kategori": "login",
+      "nama": "Penggabungan akun saat surel sudah terdaftar",
+      "poin": 3,
+      "prasyarat": [
+        "83"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Bila masuk sosial memakai surel yang sudah terdaftar, pengguna harus membuktikan kepemilikan akun lama sebelum akunnya digabung.",
+      "konsep": "pencegahan pengambilalihan akun",
+      "uji": [
+        "Masuk sosial dengan surel yang sudah ada tidak otomatis memberi akses ke akun lama.",
+        "Penggabungan hanya terjadi setelah kata sandi atau tautan verifikasi akun lama dibuktikan."
+      ],
+      "status_ci4": "belum_diimplementasikan",
+      "status_test": "belum_diuji",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "87",
+      "kategori": "login",
+      "nama": "Masuk tanpa kata sandi lewat tautan sekali pakai",
+      "poin": 2,
+      "prasyarat": [
+        "03"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Tautan masuk berbatas waktu dikirim ke surel dan hanya bisa dipakai satu kali.",
+      "konsep": "token sekali pakai, kedaluwarsa",
+      "uji": [
+        "Tautan yang dipakai dua kali atau sudah kedaluwarsa ditolak.",
+        "Token disimpan sebagai hash, bukan teks asli."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "88",
+      "kategori": "login",
+      "nama": "Daftar perangkat tepercaya",
+      "poin": 2,
+      "prasyarat": [
+        "09"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Pengguna melihat perangkat yang pernah masuk, dapat menandai tepercaya, dan mencabut perangkat tertentu.",
+      "konsep": "manajemen sesi per perangkat",
+      "uji": [
+        "Pencabutan satu perangkat mengakhiri sesinya tanpa mengganggu perangkat lain.",
+        "Perangkat baru memicu pemberitahuan kepada pengguna."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "89",
+      "kategori": "login",
+      "nama": "Verifikasi surel saat pendaftaran",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        12,
+        11
+      ],
+      "ringkas": "Akun baru aktif hanya setelah pemilik surel mengikuti tautan verifikasi berbatas waktu.",
+      "konsep": "status akun, token verifikasi",
+      "uji": [
+        "Akun belum terverifikasi tidak dapat masuk.",
+        "Tautan verifikasi kedaluwarsa dapat dikirim ulang dengan batas frekuensi."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "90",
+      "kategori": "hak",
+      "nama": "Pemisahan data antarorganisasi (multi organisasi)",
+      "poin": 3,
+      "prasyarat": [
+        "18"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Beberapa organisasi memakai web yang sama tetapi datanya benar-benar terpisah, dibuktikan lewat uji silang.",
+      "konsep": "kunci organisasi pada tiap tabel, penyaringan wajib",
+      "uji": [
+        "Pengguna organisasi A tidak pernah melihat data organisasi B, termasuk lewat alamat langsung.",
+        "Seluruh tabel inti memuat kolom organisasi dan indeks yang sesuai."
+      ],
+      "status_ci4": "belum_diimplementasikan",
+      "status_test": "belum_diuji",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "91",
+      "kategori": "hak",
+      "nama": "Tinjauan hak akses berkala",
+      "poin": 2,
+      "prasyarat": [
+        "20"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Pemilik sistem meninjau daftar pengguna dan haknya secara berkala lalu mencabut yang tidak perlu, dengan catatan keputusan.",
+      "konsep": "rekertifikasi hak akses",
+      "uji": [
+        "Halaman tinjauan menampilkan pengguna, peran, dan terakhir kali masuk.",
+        "Setiap keputusan cabut atau pertahankan tercatat."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "92",
+      "kategori": "hak",
+      "nama": "Pemisahan tugas pada dokumen penting",
+      "poin": 3,
+      "prasyarat": [
+        "38",
+        "14"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Orang yang membuat dokumen tidak boleh menyetujui dokumen yang sama.",
+      "konsep": "pemisahan tugas, aturan di sisi server dan basis data",
+      "uji": [
+        "Percobaan menyetujui dokumen sendiri ditolak, termasuk lewat panggilan langsung.",
+        "Aturan juga dijaga oleh batasan di basis data, bukan hanya aplikasi."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "93",
+      "kategori": "master",
+      "nama": "Konversi satuan dan mata uang dengan tabel kurs berlaku",
+      "poin": 3,
+      "prasyarat": [
+        "29"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Nilai transaksi dikonversi memakai kurs atau faktor yang berlaku pada tanggal transaksi, bukan kurs hari ini.",
+      "konsep": "tabel berlaku dari-sampai, pencarian periode",
+      "uji": [
+        "Transaksi lama tetap memakai kurs saat itu walau kurs berubah.",
+        "Tidak ada dua kurs berlaku pada tanggal yang sama untuk pasangan yang sama."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "94",
+      "kategori": "master",
+      "nama": "Data bertingkat dengan kueri rekursif",
+      "poin": 3,
+      "prasyarat": [
+        "23"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Data berhierarki (kategori, organisasi, wilayah) dibaca dengan kueri rekursif untuk menampilkan pohon dan seluruh turunannya.",
+      "konsep": "CTE rekursif, adjacency list",
+      "uji": [
+        "Satu kueri menampilkan seluruh turunan sebuah simpul sampai kedalaman bebas.",
+        "Siklus (A menjadi induk B dan B induk A) ditolak."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "95",
+      "kategori": "master",
+      "nama": "Penggabungan data ganda",
+      "poin": 3,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Mendeteksi data yang kemungkinan sama, menggabungkannya, dan memindahkan semua rujukannya tanpa kehilangan jejak.",
+      "konsep": "pencocokan, pemindahan kunci asing, arsip",
+      "uji": [
+        "Setelah penggabungan, tidak ada rujukan yang menunjuk data lama.",
+        "Data yang digabung tersimpan di arsip dan dapat ditelusuri."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "96",
+      "kategori": "master",
+      "nama": "Ekspor data induk ke format terstruktur",
+      "poin": 1,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Data induk dapat diunduh dalam format CSV dan JSON dengan kolom yang konsisten.",
+      "konsep": "serialisasi, pengkodean karakter",
+      "uji": [
+        "Berkas hasil ekspor dapat dibuka ulang tanpa karakter rusak.",
+        "Jumlah baris berkas sama dengan jumlah data pada layar."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "97",
+      "kategori": "transaksi",
+      "nama": "Cetak dokumen transaksi dengan templat",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Faktur atau bukti transaksi tercetak rapi dengan nomor, rincian, total, dan tanda keabsahan.",
+      "konsep": "templat dokumen, cetak",
+      "uji": [
+        "Dokumen cetak sama persis dengan data tersimpan.",
+        "Mencetak ulang dokumen tidak mengubah nomor atau isinya."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "98",
+      "kategori": "transaksi",
+      "nama": "Simulasi pembayaran dengan penyedia pembayaran",
+      "poin": 3,
+      "prasyarat": [
+        "37"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Status pembayaran berubah lewat panggilan balik (webhook) dari penyedia simulasi: menunggu, berhasil, gagal, kedaluwarsa.",
+      "konsep": "webhook, status asinkron, verifikasi tanda tangan",
+      "uji": [
+        "Panggilan balik palsu tanpa tanda tangan yang benar ditolak.",
+        "Panggilan balik ganda tidak memproses pembayaran dua kali."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_scheduler",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "99",
+      "kategori": "transaksi",
+      "nama": "Retur dan pengembalian dana sebagian",
+      "poin": 3,
+      "prasyarat": [
+        "39"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Sebagian rincian dapat dikembalikan dengan membalik stok dan saldo secara proporsional.",
+      "konsep": "pembalikan parsial, integritas jumlah",
+      "uji": [
+        "Jumlah retur tidak bisa melebihi jumlah yang dibeli dikurangi retur sebelumnya.",
+        "Stok dan saldo setelah retur sama dengan hitungan manual."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "100",
+      "kategori": "transaksi",
+      "nama": "Transaksi berulang terjadwal",
+      "poin": 3,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Dokumen dibuat otomatis berkala (misalnya langganan bulanan) oleh pekerjaan terjadwal tanpa membuat dokumen ganda.",
+      "konsep": "penjadwalan, idempotensi",
+      "uji": [
+        "Pekerjaan yang berjalan dua kali pada periode yang sama tidak membuat dokumen ganda.",
+        "Kegagalan satu dokumen tidak menggagalkan dokumen lain."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_scheduler",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "101",
+      "kategori": "transaksi",
+      "nama": "Penahanan stok sementara dengan batas waktu",
+      "poin": 3,
+      "prasyarat": [
+        "36"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Barang pada keranjang ditahan beberapa menit dan dilepas otomatis bila pembayaran tidak selesai.",
+      "konsep": "reservasi, kedaluwarsa, konkurensi",
+      "uji": [
+        "Stok yang ditahan tidak dapat dibeli pengguna lain sampai dilepas.",
+        "Penahanan kedaluwarsa melepas stok tanpa campur tangan manusia."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "102",
+      "kategori": "transaksi",
+      "nama": "Diskon dan promosi yang dapat dikonfigurasi",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Aturan diskon disimpan di tabel (periode, syarat, batas pemakaian) dan dihitung konsisten pada setiap transaksi.",
+      "konsep": "aturan data, perhitungan",
+      "uji": [
+        "Promosi yang kedaluwarsa atau habis kuota tidak dapat dipakai.",
+        "Total akhir sama dengan hitungan manual pada tiga skenario."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "103",
+      "kategori": "laporan",
+      "nama": "Grafik interaktif pada dashboard",
+      "poin": 2,
+      "prasyarat": [
+        "47"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Data dari basis data ditampilkan sebagai grafik yang dapat disaring tanggal atau kategori.",
+      "konsep": "visualisasi data",
+      "uji": [
+        "Grafik berubah sesuai penyaring dan angkanya cocok dengan tabel.",
+        "Grafik tetap terbaca pada layar telepon."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_email",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "104",
+      "kategori": "laporan",
+      "nama": "Laporan terjadwal dikirim lewat surel",
+      "poin": 3,
+      "prasyarat": [
+        "45"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Laporan dibuat otomatis berkala dan dikirim ke penerima yang berhak; kegagalan kirim tercatat dan dicoba ulang.",
+      "konsep": "pekerjaan terjadwal, antrean",
+      "uji": [
+        "Laporan terkirim sesuai jadwal ke penerima yang berhak saja.",
+        "Kegagalan kirim tercatat dan dicoba ulang dengan batas."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_email",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "105",
+      "kategori": "laporan",
+      "nama": "Penyimpanan laporan favorit per pengguna",
+      "poin": 1,
+      "prasyarat": [
+        "45"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Pengguna menyimpan kombinasi penyaring laporan dan membukanya kembali.",
+      "konsep": "preferensi pengguna",
+      "uji": [
+        "Favorit milik satu pengguna tidak terlihat pengguna lain.",
+        "Membuka favorit menampilkan hasil yang sama dengan penyaring asli."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_email",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "106",
+      "kategori": "laporan",
+      "nama": "Analitik tren dengan fungsi jendela",
+      "poin": 3,
+      "prasyarat": [
+        "46"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Perubahan antarperiode, total berjalan, dan peringkat dalam kelompok dihitung dengan fungsi jendela.",
+      "konsep": "window function, partisi, urutan",
+      "uji": [
+        "Total berjalan dan selisih periode cocok dengan hitungan manual.",
+        "Satu kueri menggantikan beberapa kueri bertumpuk."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_email",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "107",
+      "kategori": "laporan",
+      "nama": "Perkiraan sederhana dari data riwayat",
+      "poin": 2,
+      "prasyarat": [
+        "106"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Perkiraan periode berikutnya dari rata-rata bergerak, lengkap dengan penjelasan batasannya.",
+      "konsep": "rata-rata bergerak",
+      "uji": [
+        "Perkiraan dapat dibandingkan dengan data aktual periode yang sudah lewat.",
+        "Batas ketepatan dan asumsinya dijelaskan di halaman."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_email",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "108",
+      "kategori": "audit",
+      "nama": "Pemberitahuan keamanan kepada pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "06"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pengguna diberi tahu saat masuk dari perangkat baru, saat sandi berubah, atau saat izin diubah.",
+      "konsep": "notifikasi keamanan",
+      "uji": [
+        "Setiap kejadian pemicu menghasilkan satu pemberitahuan.",
+        "Pemberitahuan tidak memuat kata sandi atau token."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "109",
+      "kategori": "audit",
+      "nama": "Rantai hash pada log untuk membuktikan keutuhan",
+      "poin": 3,
+      "prasyarat": [
+        "58"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Setiap baris log memuat hash gabungan baris sebelumnya sehingga penghapusan atau perubahan terdeteksi.",
+      "konsep": "hash berantai",
+      "uji": [
+        "Mengubah satu baris lama membuat pemeriksaan rantai gagal dan menunjuk lokasinya.",
+        "Pemeriksaan keutuhan dapat dijalankan dari halaman pengelola."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "110",
+      "kategori": "audit",
+      "nama": "Penelusuran riwayat satu dokumen dari awal sampai akhir",
+      "poin": 2,
+      "prasyarat": [
+        "62"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Satu halaman menampilkan seluruh kejadian sebuah dokumen: pembuatan, perubahan, persetujuan, dan pembatalan.",
+      "konsep": "gabungan log, linimasa",
+      "uji": [
+        "Seluruh kejadian dokumen tampil berurutan waktu dengan pelakunya.",
+        "Dokumen tanpa riwayat menampilkan pesan yang jelas."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_trigger_mysql_hash_scheduler",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "111",
+      "kategori": "logika",
+      "nama": "View berlapis untuk membatasi kolom dan baris per peran",
+      "poin": 2,
+      "prasyarat": [
+        "19"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Akun peran tertentu hanya boleh membaca view yang menyembunyikan kolom dan baris yang bukan haknya.",
+      "konsep": "view sebagai pagar keamanan",
+      "uji": [
+        "Akun peran tidak dapat membaca tabel dasar secara langsung.",
+        "View menampilkan hanya baris dan kolom yang diizinkan."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "112",
+      "kategori": "logika",
+      "nama": "Transaksi bersarang dengan savepoint",
+      "poin": 3,
+      "prasyarat": [
+        "40"
+      ],
+      "minggu": [
+        13,
+        14,
+        14
+      ],
+      "ringkas": "Sebagian langkah dapat dibatalkan tanpa membatalkan seluruh transaksi, dibuktikan lewat skenario gagal di tengah.",
+      "konsep": "savepoint, rollback parsial",
+      "uji": [
+        "Kegagalan satu rincian hanya membatalkan rincian itu bila diizinkan aturan bisnis.",
+        "Skenario berhasil dan gagal terdokumentasi dengan hasil tiap tabel."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "113",
+      "kategori": "logika",
+      "nama": "Prosedur anonimisasi dan penghapusan data pribadi",
+      "poin": 3,
+      "prasyarat": [
+        "64"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Data pribadi pengguna yang meminta dihapus diacak atau dihapus sambil menjaga keutuhan laporan.",
+      "konsep": "anonimisasi, integritas rujukan",
+      "uji": [
+        "Setelah prosedur, data pribadi tidak dapat dipulihkan dari tabel mana pun.",
+        "Laporan keuangan tetap benar walau pengguna dianonimkan."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "114",
+      "kategori": "kinerja",
+      "nama": "Partisi tabel besar",
+      "poin": 3,
+      "prasyarat": [
+        "72"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Tabel log atau transaksi dibagi per periode agar kueri periode tertentu cepat dan data lama mudah diarsipkan.",
+      "konsep": "partisi, pemangkasan partisi",
+      "uji": [
+        "Kueri satu periode hanya menyentuh partisi periode itu (dibuktikan EXPLAIN).",
+        "Partisi lama dapat dilepas tanpa menghapus baris satu per satu."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "115",
+      "kategori": "kinerja",
+      "nama": "Penyimpanan sementara hasil kueri berat",
+      "poin": 2,
+      "prasyarat": [
+        "73"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Hasil kueri berat disimpan sementara dengan masa berlaku dan dibuang saat data sumber berubah.",
+      "konsep": "cache, invalidasi",
+      "uji": [
+        "Permintaan kedua jauh lebih cepat dan tercatat.",
+        "Setelah data berubah, hasil lama tidak lagi ditampilkan."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "116",
+      "kategori": "kinerja",
+      "nama": "Salinan baca (replikasi) pada dua instans basis data",
+      "poin": 3,
+      "prasyarat": [
+        "75"
+      ],
+      "minggu": [
+        15,
+        16,
+        15
+      ],
+      "ringkas": "Dua instans basis data disusun sehingga satu menerima tulisan dan satu melayani bacaan, dengan pengukuran jeda salinan.",
+      "konsep": "replikasi, jeda replikasi",
+      "uji": [
+        "Data yang ditulis di instans utama muncul di instans salinan.",
+        "Jeda replikasi diukur dan dicatat."
+      ],
+      "status_ci4": "belum_diimplementasikan",
+      "status_test": "belum_diuji",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "117",
+      "kategori": "kinerja",
+      "nama": "Halaman status dan pemeriksaan kesehatan",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        14,
+        16,
+        15
+      ],
+      "ringkas": "Halaman yang menunjukkan kondisi koneksi basis data, ruang penyimpanan, dan pekerjaan terjadwal terakhir.",
+      "konsep": "pemantauan, pemeriksaan kesehatan",
+      "uji": [
+        "Bila basis data dimatikan, halaman status menunjukkan masalah dengan jelas.",
+        "Halaman status hanya dapat dibuka pengelola."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "118",
+      "kategori": "ai",
+      "nama": "Pencatatan setiap pemanggilan kecerdasan buatan",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Tabel yang mencatat pengguna, perintah, jawaban, jumlah token, biaya perkiraan, waktu, dan status tiap pemanggilan layanan kecerdasan buatan.",
+      "konsep": "log pemanggilan, biaya",
+      "uji": [
+        "Setiap pemanggilan menghasilkan satu baris lengkap, termasuk saat gagal.",
+        "Laporan biaya per pengguna per hari dapat dibuat dari tabel."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "119",
+      "kategori": "ai",
+      "nama": "Asisten tanya jawab dengan konteks data pengguna",
+      "poin": 3,
+      "prasyarat": [
+        "118"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Asisten di dalam web menjawab pertanyaan berdasarkan data yang berhak dilihat pengguna itu, bukan data orang lain.",
+      "konsep": "konteks terbatas, hak akses",
+      "uji": [
+        "Pertanyaan tentang data milik pengguna lain ditolak atau tidak dijawab dengan data itu.",
+        "Jawaban memuat rujukan ke data sumber yang dipakai."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "120",
+      "kategori": "ai",
+      "nama": "Pertanyaan bahasa sehari-hari diubah menjadi kueri aman",
+      "poin": 3,
+      "prasyarat": [
+        "118",
+        "19"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Kalimat biasa diterjemahkan menjadi kueri baca saja yang hanya boleh menyentuh view yang diizinkan, divalidasi sebelum dijalankan.",
+      "konsep": "teks ke SQL, daftar putih, validasi",
+      "uji": [
+        "Perintah selain baca (hapus, ubah) dari keluaran model ditolak.",
+        "Kueri hanya menjangkau view yang diizinkan untuk peran pengguna."
+      ],
+      "status_ci4": "belum_diimplementasikan",
+      "status_test": "belum_diuji",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "121",
+      "kategori": "ai",
+      "nama": "Ringkasan otomatis dokumen atau laporan",
+      "poin": 2,
+      "prasyarat": [
+        "118"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Dokumen panjang diringkas dan ringkasan disimpan beserta versi model serta waktu pembuatannya.",
+      "konsep": "peringkasan, penyimpanan hasil",
+      "uji": [
+        "Ringkasan tersimpan dan tidak dibuat ulang bila dokumen tidak berubah.",
+        "Pengguna dapat menandai ringkasan sebagai kurang tepat."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "122",
+      "kategori": "ai",
+      "nama": "Pelabelan otomatis dengan koreksi manusia",
+      "poin": 3,
+      "prasyarat": [
+        "118"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Kecerdasan buatan mengusulkan kategori atau sentimen; petugas dapat mengoreksi dan koreksinya tersimpan.",
+      "konsep": "klasifikasi, umpan balik manusia",
+      "uji": [
+        "Usulan, label akhir, dan pengoreksi tersimpan terpisah.",
+        "Laporan menunjukkan persentase usulan yang diterima."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "123",
+      "kategori": "ai",
+      "nama": "Pencarian makna (semantik) dengan vektor tersimpan",
+      "poin": 3,
+      "prasyarat": [
+        "118"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Teks diubah menjadi vektor, disimpan di basis data, lalu dicari berdasarkan kemiripan makna.",
+      "konsep": "embedding, kemiripan kosinus",
+      "uji": [
+        "Pencarian dengan kata berbeda tetapi makna sama menemukan dokumen yang benar.",
+        "Hasil menampilkan skor kemiripan dan dapat dibandingkan dengan pencarian kata kunci."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "124",
+      "kategori": "ai",
+      "nama": "Kuota dan batas penggunaan per pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "118",
+        "15"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Setiap pengguna punya kuota harian; melebihi kuota dihentikan dengan pesan jelas dan tercatat.",
+      "konsep": "kuota, pembatasan",
+      "uji": [
+        "Pemanggilan melewati kuota ditolak sebelum menghubungi layanan.",
+        "Kuota dapat diubah pengelola dan perubahannya tercatat."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "125",
+      "kategori": "ai",
+      "nama": "Penyamaran data sensitif sebelum dikirim",
+      "poin": 3,
+      "prasyarat": [
+        "118"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Nama, nomor identitas, dan data rahasia disamarkan sebelum dikirim ke layanan luar lalu dipulihkan pada jawaban.",
+      "konsep": "masking, pemetaan kembali",
+      "uji": [
+        "Perintah yang tercatat ke layanan luar tidak memuat data sensitif asli.",
+        "Jawaban akhir tetap menampilkan data yang benar kepada pengguna berhak."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "126",
+      "kategori": "ai",
+      "nama": "Persetujuan manusia untuk keluaran berisiko",
+      "poin": 3,
+      "prasyarat": [
+        "119"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Keluaran yang akan mengubah data atau mengirim ke pihak luar harus disetujui petugas dulu, dengan jejak keputusan.",
+      "konsep": "manusia dalam lingkaran",
+      "uji": [
+        "Tindakan berisiko tidak berjalan sebelum disetujui.",
+        "Persetujuan dan penolakan tercatat lengkap dengan alasan."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "127",
+      "kategori": "ai",
+      "nama": "Evaluasi mutu jawaban dengan kumpulan uji",
+      "poin": 3,
+      "prasyarat": [
+        "119"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Kumpulan pertanyaan beserta jawaban acuan dijalankan ulang tiap perubahan, skornya disimpan dan dibandingkan.",
+      "konsep": "evaluasi, regresi mutu",
+      "uji": [
+        "Laporan skor antarversi tersedia dan menunjukkan kenaikan atau penurunan.",
+        "Minimal dua puluh pertanyaan uji terdokumentasi."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "128",
+      "kategori": "ai",
+      "nama": "Pemanggilan fungsi terdaftar oleh asisten",
+      "poin": 3,
+      "prasyarat": [
+        "119",
+        "16"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Asisten hanya boleh menjalankan fungsi yang didaftarkan (misalnya cek stok), dengan izin peran dan batas parameter.",
+      "konsep": "pemanggilan alat, daftar putih",
+      "uji": [
+        "Fungsi di luar daftar atau di luar izin peran ditolak.",
+        "Setiap pemanggilan fungsi tercatat bersama parameter dan hasilnya."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "129",
+      "kategori": "api",
+      "nama": "API REST untuk entitas utama",
+      "poin": 3,
+      "prasyarat": [
+        "30"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Antarmuka pemrograman aplikasi (API) berbasis REST untuk membaca dan mengubah data utama dengan kode status yang benar.",
+      "konsep": "REST, kode status, JSON",
+      "uji": [
+        "Setiap operasi mengembalikan kode status yang sesuai (200, 201, 400, 401, 403, 404).",
+        "Permintaan tanpa izin ditolak sebelum menyentuh basis data."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "130",
+      "kategori": "api",
+      "nama": "Kunci API per pengguna",
+      "poin": 3,
+      "prasyarat": [
+        "129",
+        "02"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pengguna membuat dan mencabut kunci API; kunci disimpan sebagai hash dan hanya tampil sekali saat dibuat.",
+      "konsep": "kredensial mesin, hash",
+      "uji": [
+        "Kunci dicabut langsung tidak berlaku.",
+        "Tabel tidak menyimpan kunci asli."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "131",
+      "kategori": "api",
+      "nama": "Dokumentasi API dengan contoh pemanggilan",
+      "poin": 1,
+      "prasyarat": [
+        "129"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Halaman dokumentasi menjelaskan setiap endpoint, parameter, contoh permintaan, dan jawaban.",
+      "konsep": "dokumentasi API",
+      "uji": [
+        "Setiap endpoint punya contoh yang dapat dijalankan.",
+        "Dokumen sama dengan perilaku sebenarnya."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "132",
+      "kategori": "api",
+      "nama": "Webhook keluar bertanda tangan dengan percobaan ulang",
+      "poin": 3,
+      "prasyarat": [
+        "129"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Kejadian penting dikirim ke alamat pelanggan dengan tanda tangan dan dicoba ulang bila gagal.",
+      "konsep": "webhook, HMAC, backoff",
+      "uji": [
+        "Penerima dapat memverifikasi tanda tangan.",
+        "Kegagalan dicoba ulang dengan jeda bertambah dan berhenti setelah batas."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "133",
+      "kategori": "api",
+      "nama": "Surel keluar lewat antrean tabel",
+      "poin": 3,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Surel masuk antrean di basis data dan dikirim oleh pekerja terpisah dengan status terkirim, gagal, atau dicoba ulang.",
+      "konsep": "pola outbox, status pengiriman",
+      "uji": [
+        "Gagal kirim tidak menggagalkan transaksi utama dan tercatat.",
+        "Surel tidak terkirim dua kali walau pekerja berjalan ganda."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "134",
+      "kategori": "api",
+      "nama": "Integrasi layanan publik dengan cache",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Memakai satu layanan publik (peta, cuaca, atau kurs) dan menyimpan hasilnya sementara untuk menghemat panggilan.",
+      "konsep": "pemanggilan HTTP, cache",
+      "uji": [
+        "Layanan yang mati tidak membuat halaman rusak.",
+        "Panggilan berulang memakai cache selama masa berlaku."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "135",
+      "kategori": "api",
+      "nama": "Impor data dari API luar terjadwal",
+      "poin": 3,
+      "prasyarat": [
+        "33"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Data dari sumber luar diambil berkala, divalidasi, dan digabung tanpa duplikasi.",
+      "konsep": "impor terjadwal, idempotensi",
+      "uji": [
+        "Menjalankan impor dua kali tidak menggandakan data.",
+        "Baris tidak valid dilaporkan, tidak menghentikan seluruh impor."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "136",
+      "kategori": "api",
+      "nama": "Antrean pekerjaan latar",
+      "poin": 3,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pekerjaan lama (laporan besar, impor) dimasukkan ke tabel pekerjaan dan dijalankan terpisah dengan status.",
+      "konsep": "antrean, status pekerjaan",
+      "uji": [
+        "Pengguna melihat status pekerjaannya dari menunggu sampai selesai.",
+        "Pekerjaan gagal dicoba ulang sampai batas lalu ditandai gagal."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "137",
+      "kategori": "api",
+      "nama": "Pembatasan laju permintaan",
+      "poin": 2,
+      "prasyarat": [
+        "129"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Terlalu banyak permintaan dari satu kunci atau alamat ditolak sementara dengan kode 429.",
+      "konsep": "rate limiting",
+      "uji": [
+        "Permintaan melewati batas menerima 429 dan waktu tunggu.",
+        "Pengguna lain tidak terpengaruh."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "138",
+      "kategori": "api",
+      "nama": "Pengujian kontrak API otomatis",
+      "poin": 2,
+      "prasyarat": [
+        "129"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Skrip menguji bentuk dan kode status jawaban tiap endpoint dan gagal bila kontrak berubah.",
+      "konsep": "uji kontrak",
+      "uji": [
+        "Mengubah nama kolom jawaban membuat uji gagal.",
+        "Seluruh endpoint tercakup."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "139",
+      "kategori": "api",
+      "nama": "Versi API tanpa merusak klien lama",
+      "poin": 3,
+      "prasyarat": [
+        "129"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Versi satu dan versi dua berjalan bersamaan sehingga perubahan tidak mematahkan pengguna lama.",
+      "konsep": "pembuatan versi",
+      "uji": [
+        "Klien versi satu tetap berfungsi setelah versi dua rilis.",
+        "Perbedaan versi terdokumentasi."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "140",
+      "kategori": "keamanan",
+      "nama": "Perlindungan pemalsuan permintaan lintas situs",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Semua formulir pengubah data memakai token acak per sesi (CSRF).",
+      "konsep": "token CSRF",
+      "uji": [
+        "Permintaan tanpa token yang benar ditolak.",
+        "Token berganti pada setiap sesi."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "141",
+      "kategori": "keamanan",
+      "nama": "Pencegahan penyisipan skrip pada tampilan",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Semua keluaran disandikan dan kebijakan keamanan konten membatasi skrip yang boleh jalan (XSS).",
+      "konsep": "output encoding, CSP",
+      "uji": [
+        "Masukan berisi skrip tampil sebagai teks biasa.",
+        "Kebijakan keamanan konten aktif dan dibuktikan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "142",
+      "kategori": "keamanan",
+      "nama": "Kueri berparameter di seluruh aplikasi",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Tidak ada kueri yang menyambung teks masukan; seluruhnya memakai parameter, dibuktikan pencarian kode dan uji serangan.",
+      "konsep": "prepared statement",
+      "uji": [
+        "Pemindaian kode tidak menemukan penyambungan masukan ke kueri.",
+        "Uji masukan berbahaya pada semua formulir gagal menembus."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "143",
+      "kategori": "keamanan",
+      "nama": "Enkripsi kolom data pribadi",
+      "poin": 3,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Data pribadi tertentu terenkripsi di basis data dengan kunci terpisah sehingga salinan basis data saja tidak cukup untuk membacanya.",
+      "konsep": "enkripsi, manajemen kunci",
+      "uji": [
+        "Isi tabel tidak terbaca tanpa kunci aplikasi.",
+        "Kunci tidak disimpan di basis data yang sama."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "144",
+      "kategori": "keamanan",
+      "nama": "Unggah berkas aman",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Berkas dibatasi jenis dan ukuran, diberi nama acak, dan disimpan di luar folder web.",
+      "konsep": "validasi berkas",
+      "uji": [
+        "Berkas berbahaya yang menyamar sebagai gambar ditolak.",
+        "Berkas tidak dapat dijalankan lewat alamat langsung."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "145",
+      "kategori": "keamanan",
+      "nama": "Header keamanan dan cookie aman",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        12,
+        11
+      ],
+      "ringkas": "Pengaturan header dan cookie (HttpOnly, Secure, SameSite) sesuai praktik terbaik.",
+      "konsep": "header HTTP",
+      "uji": [
+        "Cookie sesi tidak dapat dibaca skrip.",
+        "Pemeriksaan header menunjukkan semua pengaturan aktif."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "146",
+      "kategori": "keamanan",
+      "nama": "Pengelolaan rahasia di luar kode",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        11,
+        10
+      ],
+      "ringkas": "Kata sandi basis data dan kunci layanan disimpan di konfigurasi di luar repositori.",
+      "konsep": "konfigurasi rahasia",
+      "uji": [
+        "Pencarian di repositori tidak menemukan rahasia.",
+        "Contoh berkas konfigurasi tanpa nilai rahasia tersedia."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "147",
+      "kategori": "keamanan",
+      "nama": "Pemeriksaan kerentanan mandiri dan perbaikan",
+      "poin": 3,
+      "prasyarat": [
+        "140",
+        "141",
+        "142"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Aplikasi diperiksa terhadap daftar kerentanan umum, temuan dicatat, dan diperbaiki dengan bukti ulang uji.",
+      "konsep": "OWASP Top 10",
+      "uji": [
+        "Daftar temuan, tingkat risiko, dan status perbaikan terdokumentasi.",
+        "Uji ulang membuktikan temuan utama sudah tertutup."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "148",
+      "kategori": "keamanan",
+      "nama": "Persetujuan dan hak hapus data pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Pengguna menyetujui kebijakan privasi, dan dapat meminta penghapusan datanya dengan jejak permintaan.",
+      "konsep": "privasi, persetujuan",
+      "uji": [
+        "Persetujuan tercatat dengan versi kebijakan dan waktunya.",
+        "Permintaan hapus memiliki status dan batas waktu."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "149",
+      "kategori": "keamanan",
+      "nama": "Penyamaran data pada tampilan dan ekspor",
+      "poin": 2,
+      "prasyarat": [
+        "143"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Nomor identitas atau kartu ditampilkan sebagian dan ekspor mengikuti hak pengguna.",
+      "konsep": "masking tampilan",
+      "uji": [
+        "Pengguna tanpa hak melihat data tersamarkan di layar dan di berkas ekspor.",
+        "Pengguna berhak dapat melihat data penuh dan tercatat di log."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "150",
+      "kategori": "keamanan",
+      "nama": "Rotasi kunci enkripsi",
+      "poin": 3,
+      "prasyarat": [
+        "143"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Kunci enkripsi diganti berkala tanpa kehilangan data lama, dengan versi kunci pada tiap baris.",
+      "konsep": "rotasi kunci, enkripsi ulang",
+      "uji": [
+        "Data lama dapat dibaca setelah rotasi.",
+        "Prosedur rotasi dapat diulang dan terdokumentasi."
+      ],
+      "status_ci4": "lulus_uji_batch2",
+      "status_test": "lulus_uji_otomatis_batch2",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "151",
+      "kategori": "pengalaman",
+      "nama": "Notifikasi di dalam aplikasi dengan status baca",
+      "poin": 2,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Pengguna menerima pemberitahuan di web dan dapat menandainya sudah dibaca.",
+      "konsep": "notifikasi, status",
+      "uji": [
+        "Jumlah belum dibaca selalu benar.",
+        "Pengguna hanya melihat notifikasinya sendiri."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "152",
+      "kategori": "pengalaman",
+      "nama": "Preferensi notifikasi per pengguna",
+      "poin": 1,
+      "prasyarat": [
+        "151"
+      ],
+      "minggu": [
+        12,
+        14,
+        13
+      ],
+      "ringkas": "Pengguna memilih jenis pemberitahuan yang ingin diterima.",
+      "konsep": "preferensi",
+      "uji": [
+        "Jenis yang dimatikan tidak lagi dikirim.",
+        "Pengaturan awal wajar untuk pengguna baru."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "153",
+      "kategori": "pengalaman",
+      "nama": "Pencarian teks penuh dengan peringkat",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Pencarian teks memakai indeks teks penuh dan menampilkan hasil menurut kedekatan.",
+      "konsep": "FULLTEXT, relevansi",
+      "uji": [
+        "Hasil lebih relevan muncul lebih atas.",
+        "Pencarian lebih cepat daripada LIKE pada data besar (dibuktikan)."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "154",
+      "kategori": "pengalaman",
+      "nama": "Penyaringan lanjutan dan halaman di sisi server",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Penyaring, pengurutan, dan pembagian halaman dilakukan basis data, bukan di peramban.",
+      "konsep": "paginasi, kueri dinamis aman",
+      "uji": [
+        "Memuat jutaan baris tidak memuat semuanya ke peramban.",
+        "Penyaring tidak membuka celah penyisipan perintah."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "155",
+      "kategori": "pengalaman",
+      "nama": "Pengelolaan berkas dengan versi dan kuota",
+      "poin": 3,
+      "prasyarat": [
+        "144"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Berkas yang diunggah punya riwayat versi, pratinjau, dan kuota per pengguna.",
+      "konsep": "versi berkas, kuota",
+      "uji": [
+        "Versi lama dapat dipulihkan.",
+        "Unggahan melebihi kuota ditolak."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "156",
+      "kategori": "pengalaman",
+      "nama": "Ekspor data pribadi pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "148"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Pengguna dapat mengunduh seluruh datanya dalam satu berkas terstruktur.",
+      "konsep": "portabilitas data",
+      "uji": [
+        "Berkas memuat seluruh data milik pengguna dan tidak memuat data orang lain.",
+        "Permintaan ekspor tercatat."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "157",
+      "kategori": "pengalaman",
+      "nama": "Halaman responsif dan aksesibilitas dasar",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        12,
+        15,
+        14
+      ],
+      "ringkas": "Halaman nyaman di telepon dan dapat dioperasikan dengan papan ketik serta pembaca layar.",
+      "konsep": "responsif, aksesibilitas",
+      "uji": [
+        "Tidak ada geser horizontal pada lebar telepon.",
+        "Semua kontrol dapat dijangkau papan ketik dan berlabel."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "158",
+      "kategori": "pengalaman",
+      "nama": "Antarmuka dua bahasa dengan teks di basis data",
+      "poin": 3,
+      "prasyarat": [
+        "01"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Teks antarmuka tersimpan di tabel terjemahan sehingga bahasa dapat diganti tanpa mengubah kode.",
+      "konsep": "internasionalisasi",
+      "uji": [
+        "Pengguna mengganti bahasa dan pilihannya diingat.",
+        "Teks yang belum diterjemahkan jatuh ke bahasa utama."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "159",
+      "kategori": "pengalaman",
+      "nama": "Komentar pada dokumen dengan penyebutan pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "34"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Pengguna berdiskusi pada dokumen dan dapat menyebut pengguna lain yang berhak.",
+      "konsep": "relasi, notifikasi",
+      "uji": [
+        "Penyebutan hanya berlaku untuk pengguna yang berhak melihat dokumen.",
+        "Penghapusan komentar meninggalkan jejak."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "160",
+      "kategori": "pengalaman",
+      "nama": "Aktivitas terbaru pengguna",
+      "poin": 2,
+      "prasyarat": [
+        "56"
+      ],
+      "minggu": [
+        13,
+        15,
+        14
+      ],
+      "ringkas": "Halaman yang merangkum kegiatan terbaru pengguna dan timnya dari log.",
+      "konsep": "gabungan data log",
+      "uji": [
+        "Aktivitas ditampilkan berurutan waktu dan sesuai hak.",
+        "Memuat halaman tetap cepat pada log besar."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "161",
+      "kategori": "operasi",
+      "nama": "Skrip pemasangan sekali jalan",
+      "poin": 2,
+      "prasyarat": [
+        "25"
+      ],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Satu skrip membangun skema, data awal, dan akun pengelola awal di komputer kosong.",
+      "konsep": "otomasi pemasangan",
+      "uji": [
+        "Menjalankan skrip dua kali tidak merusak data.",
+        "Orang lain berhasil memasang dari nol mengikuti satu langkah."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "162",
+      "kategori": "operasi",
+      "nama": "Lingkungan pengembangan, uji, dan produksi terpisah",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        11,
+        13,
+        12
+      ],
+      "ringkas": "Konfigurasi dan basis data berbeda untuk tiap lingkungan sehingga uji tidak merusak data sungguhan.",
+      "konsep": "lingkungan, konfigurasi",
+      "uji": [
+        "Uji otomatis berjalan pada basis data uji, bukan produksi.",
+        "Perpindahan lingkungan hanya mengganti konfigurasi."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "163",
+      "kategori": "operasi",
+      "nama": "Uji otomatis prosedur dan fungsi basis data",
+      "poin": 3,
+      "prasyarat": [
+        "64"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Skrip menguji prosedur dan fungsi dengan data yang diketahui dan membandingkan hasil.",
+      "konsep": "uji unit basis data",
+      "uji": [
+        "Mengubah rumus pada fungsi membuat uji gagal.",
+        "Hasil uji tampil ringkas lulus atau gagal."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "164",
+      "kategori": "operasi",
+      "nama": "Uji otomatis alur utama web",
+      "poin": 3,
+      "prasyarat": [
+        "79"
+      ],
+      "minggu": [
+        14,
+        15,
+        15
+      ],
+      "ringkas": "Skrip menjalankan alur penting (daftar, masuk, transaksi) dan memeriksa hasilnya.",
+      "konsep": "uji ujung ke ujung",
+      "uji": [
+        "Alur utama lulus dari awal sampai akhir.",
+        "Kegagalan menunjuk langkah yang salah."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "165",
+      "kategori": "operasi",
+      "nama": "Satu perintah untuk seluruh uji",
+      "poin": 3,
+      "prasyarat": [
+        "163",
+        "164"
+      ],
+      "minggu": [
+        15,
+        16,
+        16
+      ],
+      "ringkas": "Satu skrip menjalankan semua uji dan menghasilkan laporan; dapat dipasang sebagai pemeriksaan sebelum penggabungan kode.",
+      "konsep": "integrasi berkelanjutan",
+      "uji": [
+        "Satu perintah menjalankan seluruh uji dan memberi kode keluar sesuai hasil.",
+        "Laporan hasil tersimpan sebagai bukti."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "166",
+      "kategori": "operasi",
+      "nama": "Versi rilis dan catatan perubahan di Git",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        10,
+        16,
+        14
+      ],
+      "ringkas": "Repositori Git dengan cabang, pesan perubahan jelas, label versi, dan catatan perubahan.",
+      "konsep": "Git, versi",
+      "uji": [
+        "Riwayat Git menunjukkan kontribusi kedua anggota.",
+        "Setiap rilis diberi label dan catatan."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "167",
+      "kategori": "operasi",
+      "nama": "Pemantauan galat dan pemberitahuan pengelola",
+      "poin": 2,
+      "prasyarat": [
+        "57"
+      ],
+      "minggu": [
+        14,
+        16,
+        15
+      ],
+      "ringkas": "Galat berat memicu pemberitahuan kepada pengelola dengan ringkasan dan tautan ke log.",
+      "konsep": "pemantauan, peringatan",
+      "uji": [
+        "Galat simulasi memicu pemberitahuan dalam waktu singkat.",
+        "Pemberitahuan tidak membocorkan data rahasia."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "168",
+      "kategori": "operasi",
+      "nama": "Panduan pengguna per peran",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        14,
+        16,
+        15
+      ],
+      "ringkas": "Panduan singkat bergambar untuk setiap peran tentang tugas utamanya di web.",
+      "konsep": "dokumentasi pengguna",
+      "uji": [
+        "Setiap peran punya panduan langkah demi langkah.",
+        "Orang di luar tim dapat menyelesaikan tugas utama dengan panduan."
+      ],
+      "status_ci4": "lulus_uji_tahap1",
+      "status_test": "lulus_uji_otomatis_tahap1",
+      "dihitung_terpenuhi": true
+    },
+    {
+      "id": "169",
+      "kategori": "operasi",
+      "nama": "Tinjauan kode silang dengan daftar periksa",
+      "poin": 2,
+      "prasyarat": [],
+      "minggu": [
+        13,
+        16,
+        15
+      ],
+      "ringkas": "Anggota saling meninjau kode dengan daftar periksa keamanan dan mutu, temuannya dicatat dan diperbaiki.",
+      "konsep": "tinjauan kode",
+      "uji": [
+        "Minimal sepuluh temuan tercatat beserta tindak lanjut.",
+        "Setiap anggota meninjau pekerjaan anggota lain."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    },
+    {
+      "id": "170",
+      "kategori": "operasi",
+      "nama": "Skenario demonstrasi akhir yang dilatih",
+      "poin": 1,
+      "prasyarat": [],
+      "minggu": [
+        15,
+        16,
+        16
+      ],
+      "ringkas": "Naskah demonstrasi yang memperagakan fitur terkuat, kegagalan yang disengaja, dan pemulihan, dilatih sebelum hari demonstrasi.",
+      "konsep": "presentasi",
+      "uji": [
+        "Naskah memuat urutan, waktu, dan pembagian bicara.",
+        "Demonstrasi dilatih dan berjalan sesuai waktu."
+      ],
+      "status_ci4": "diimplementasikan_belum_lulus_integrasi",
+      "status_test": "belum_diuji_integrasi_mysql_http_eksternal",
+      "dihitung_terpenuhi": false
+    }
+  ],
+  "rules": {
+    "tabPersenMin": 0.85,
+    "perAnggotaBagianMin": 0.7,
+    "perAnggotaKompleksMin": 1,
+    "mingguPoinMin": 25,
+    "mingguPoinMaks": 75,
+    "mingguPenuhMulai": 10,
+    "mingguPenuhAkhir": 15,
+    "mingguDemoPoinMaks": 30,
+    "catatanKataMin": 6,
+    "unggulanKataMin": 20,
+    "deskripsiWebKataMin": 15,
+    "halamanMin": 12,
+    "tabelMin": 14,
+    "kegiatanMin": 3,
+    "kegiatanDemoMin": 2,
+    "kegiatanUraianKataMin": 8,
+    "kegiatanKeluaranKataMin": 3,
+    "targetKataMin": 8,
+    "targetDemoKataMin": 10,
+    "risikoKataMin": 8,
+    "buktiKataMin": 6,
+    "catatan_status_ci4": "Status diimplementasikan tidak sama dengan terpenuhi. Semua dihitung_terpenuhi tetap false sampai acceptance test CI4 dan MySQL lulus."
+  }
+}
