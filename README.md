@@ -41,9 +41,9 @@ Batch 1 (50 fitur): `docs/STATUS-TAHAP-1.md`. Batch 2 (50 fitur tambahan, total 
 
 ## Cakupan kode tahap 5
 
-- Matriks katalog saat ini mencatat 159 fitur memiliki implementasi kode awal dan target 90% per kategori tercapai pada tingkat cakupan kode.
-- 10 fitur belum memiliki implementasi awal: 38, 84, 86, 90, 116, 120, 138, 141, 159, dan 164. Fitur 113 masih parsial.
-- Belum ada fitur yang dihitung lulus acceptance test integrasi. Periksa `docs/STATUS-PEMBANGUNAN.md` untuk status rinci dan bukti yang masih diperlukan.
+- Matriks katalog saat ini mencatat 165 dari 170 fitur memiliki implementasi kode, dan target 90% per kategori tercapai pada tingkat cakupan kode.
+- 5 fitur belum dibangun: 84, 86, 90, 116, dan 120.
+- 100 fitur (tahap 1 dan batch 2) terbukti lulus uji penerimaan di MySQL, sedangkan 65 fitur lain sudah dikodekan tetapi uji integrasinya belum lolos atau belum dijalankan. Periksa `docs/STATUS-PEMBANGUNAN.md` untuk status rinci dan bukti yang masih diperlukan.
 
 ## Aturan migrasi
 - Jangan menghapus atau menimpa folder Laravel.
@@ -62,7 +62,7 @@ Batch 1 (50 fitur): `docs/STATUS-TAHAP-1.md`. Batch 2 (50 fitur tambahan, total 
 7. Uji regresi, backup/restore, dokumentasi dan demo.
 
 ## Catatan status
-Paket ini sudah memiliki implementasi kode awal untuk 159/170 fitur, tetapi belum dinyatakan lulus 156 fitur. PHPUnit, migration MySQL, alur HTTP, OAuth/SMTP, konkurensi, beban, dan pemulihan harus lulus sebelum fitur dihitung terpenuhi.
+Paket ini memiliki implementasi kode untuk 165/170 fitur, dengan 100 fitur terbukti lulus uji. Target 156 fitur belum seluruhnya terbukti lulus. PHPUnit, migration MySQL, alur HTTP, OAuth/SMTP, konkurensi, beban, dan pemulihan harus lulus sebelum fitur dihitung terpenuhi.
 
 
 ## Modul transaksi awal
